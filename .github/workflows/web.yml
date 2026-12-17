@@ -40,3 +40,5 @@ jobs:
           path: web
       - id: deployment
         uses: actions/deploy-pages@v4
+
+# Deploy source web to GitHub Pages
