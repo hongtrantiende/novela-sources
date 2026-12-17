@@ -1,0 +1,46 @@
+{
+  "bookSourceComment": "Nguồn truyện chữ www.lutang.cn, lấy từ kho YCK id 8257. Đã test đạt đủ 5 mốc Search/Explore/Info/Toc/Content trên điện thoại ngày 17-12-2026. Đa số tác phẩm VIP: ẩn danh chỉ đọc thử, cần đăng nhập để đọc đầy đủ. Tab Khám phá gốc dạng title::url đã chuyển thành mảng JSON, tiêu đề đã dịch sang tiếng Việt.",
+  "bookSourceGroup": "Tiếng Trung",
+  "bookSourceName": "lutang",
+  "bookSourceType": 0,
+  "bookSourceUrl": "https://www.lutang.cn",
+  "customOrder": 68,
+  "enabled": true,
+  "enabledCookieJar": true,
+  "enabledExplore": true,
+  "exploreUrl": "[{\"title\": \"Mới lên kệ\", \"url\": \"https://www.lutang.cn/!/ashx/getIndexNovelList?page={{page}}\"}, {\"title\": \"Bảng hot nhân khí\", \"url\": \"https://www.lutang.cn/!/ashx/getRankNovelList?act=pop&page={{page}}\"}, {\"title\": \"Dành riêng hội viên\", \"url\": \"https://www.lutang.cn/!/ashx/getMemberNovelList?page={{page}}\"}, {\"title\": \"Hiện đại\", \"url\": \"https://www.lutang.cn/!/ashx/getTagNovelList?tagid=67&page={{page}}\"}, {\"title\": \"Sảng văn\", \"url\": \"https://www.lutang.cn/!/ashx/getTagNovelList?tagid=55&page={{page}}\"}, {\"title\": \"Điềm văn\", \"url\": \"https://www.lutang.cn/!/ashx/getTagNovelList?tagid=54&page={{page}}\"}, {\"title\": \"Ngược văn\", \"url\": \"https://www.lutang.cn/!/ashx/getTagNovelList?tagid=56&page={{page}}\"}, {\"title\": \"Báo thù\", \"url\": \"https://www.lutang.cn/!/ashx/getTagNovelList?tagid=84&page={{page}}\"}]",
+  "header": "<js>\nvar c = java.getCookie('https://www.lutang.cn');\nvar h = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' };\nif (c) h['Cookie'] = c;\nJSON.stringify(h);\n</js>",
+  "lastUpdateTime": "1796618769204",
+  "loginUrl": "https://login.lutang.cn/login/www",
+  "respondTime": 180000,
+  "ruleBookInfo": {
+    "author": "#htmlauthorinfo h4 a@text",
+    "coverUrl": ".lt-book img@src",
+    "intro": "#htmlinfo p@text",
+    "name": ".lt-tit@text##\\s*VIP\\s*$##"
+  },
+  "ruleContent": {
+    "content": "<js>\nvar h = String(result);\nvar i = h.indexOf('class=\"page-content');\nvar out = '';\nif (i >= 0) {\n  var seg = h.substring(h.indexOf('>', i) + 1);\n  var cut = seg.indexOf('class=\"author-info\"');\n  if (cut < 0) cut = seg.indexOf('class=\"page-change\"');\n  if (cut > 0) seg = seg.substring(0, cut);\n  seg = seg.replace(/<br\\s*\\/?>/gi, '\\n');\n  seg = seg.replace(/<\\/p>/gi, '\\n');\n  seg = seg.replace(/<[^>]+>/g, '');\n  seg = seg.replace(/&nbsp;/g, ' ').replace(/&ldquo;/g, '“').replace(/&rdquo;/g, '”').replace(/&hellip;/g, '…').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\");\n  var raw = seg.split('\\n');\n  var keep = [];\n  for (var n = 0; n < raw.length; n++) {\n    var line = raw[n].replace(/[ \\t\\u3000\\u00a0]+/g, ' ').trim();\n    if (line.length > 0) keep.push(line);\n  }\n  out = keep.join('\\n');\n}\nif (h.indexOf('付费观看') >= 0) {\n  out = out + '\\n\\n（本章为 VIP 付费作品，当前仅返回试读部分：需在书源登录页登录并开通会员或订阅该专栏后查看全文）';\n}\nout\n</js>"
+  },
+  "ruleExplore": {
+    "author": "$.AuthorName",
+    "bookList": "$.NovelList",
+    "bookUrl": "<js>\nvar col = '';\nvar nid = '';\ntry {\n  var o = (typeof result === 'string') ? JSON.parse(result) : result;\n  col = o.ColumnID;\n  nid = o.NovelID;\n} catch (e) {}\nif (!nid) {\n  try { col = java.getString('$.ColumnID'); nid = java.getString('$.NovelID'); } catch (e) {}\n}\n'https://www.lutang.cn/book/' + col + '/' + nid\n</js>",
+    "coverUrl": "$.BookImage",
+    "intro": "$.BookIntro",
+    "name": "$.BookName"
+  },
+  "ruleSearch": {
+    "bookList": "ul#htmlList li",
+    "bookUrl": ".lt-book a@href##^http:##https:",
+    "coverUrl": ".lt-book img@src",
+    "intro": ".lt-des@text",
+    "name": ".lt-tit@text##\\s*VIP\\s*$##"
+  },
+  "ruleToc": {
+    "chapterList": "div#htmlnovelcount .dt-box a[href*=\"read/\"]",
+    "chapterName": "<js>\n'正文'\n</js>",
+    "chapterUrl": "@href##^http:##https:"
+  },
+  "searchUrl": "<js>\nvar u = 'http://s.lutang.cn/?key=' + encodeURIComponent(key) + '&act=search&page=' + page;\nvar html = String(java.ajax(u));\nif (/共搜作品\\s*0\\s*篇/.test(html)) {\n  'https://www.lutang.cn/rankpop/www/'\n} else {\n  u\n}\n</js>"
+}

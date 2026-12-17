@@ -1,0 +1,46 @@
+{
+  "bookSourceComment": "Nguồn truyện chữ www.milubook.com, lấy từ kho YCK id 8259. Đã test đạt đủ 5 mốc Search/Explore/Info/Toc/Content trên điện thoại ngày 17-12-2026. Có trang đăng nhập; một số nội dung có thể cần đăng nhập. Tab Khám phá gốc dạng title::url đã chuyển thành mảng JSON, tiêu đề đã dịch sang tiếng Việt.",
+  "bookSourceGroup": "Tiếng Trung",
+  "bookSourceName": "milubook",
+  "bookSourceType": 0,
+  "bookSourceUrl": "http://www.milubook.com",
+  "customOrder": 66,
+  "enabled": true,
+  "enabledCookieJar": true,
+  "enabledExplore": true,
+  "exploreUrl": "[{\"title\": \"Mới cập nhật\", \"url\": \"http://m.milubook.com/list0_0_0_0_0_2_{{page}}_ajax.html\"}, {\"title\": \"Bảng lượt xem tháng\", \"url\": \"http://m.milubook.com/list0_0_0_0_0_5_{{page}}_ajax.html\"}, {\"title\": \"Bảng đăng ký tháng\", \"url\": \"http://m.milubook.com/list0_0_0_0_0_8_{{page}}_ajax.html\"}, {\"title\": \"Khu miễn phí\", \"url\": \"http://m.milubook.com/list0_0_0_1_0_2_{{page}}_ajax.html\"}, {\"title\": \"Tổng tài hào môn\", \"url\": \"http://m.milubook.com/list2_0_0_0_0_2_{{page}}_ajax.html\"}, {\"title\": \"Xuyên không hư cấu\", \"url\": \"http://m.milubook.com/list1_0_0_0_0_2_{{page}}_ajax.html\"}, {\"title\": \"Nữ cường trọng sinh\", \"url\": \"http://m.milubook.com/list3_0_0_0_0_2_{{page}}_ajax.html\"}, {\"title\": \"Thanh xuân học đường\", \"url\": \"http://m.milubook.com/list12_0_0_0_0_2_{{page}}_ajax.html\"}, {\"title\": \"Huyền huyễn tiên hiệp\", \"url\": \"http://m.milubook.com/list5_0_0_0_0_2_{{page}}_ajax.html\"}, {\"title\": \"Đô thị hôn luyến\", \"url\": \"http://m.milubook.com/list7_0_0_0_0_2_{{page}}_ajax.html\"}, {\"title\": \"Cung đấu trạch đấu\", \"url\": \"http://m.milubook.com/list117_0_0_0_0_2_{{page}}_ajax.html\"}, {\"title\": \"Truyện niên đại\", \"url\": \"http://m.milubook.com/list137_0_0_0_0_2_{{page}}_ajax.html\"}]",
+  "header": "<js>\nvar c = java.getCookie('http://www.milubook.com');\nvar h = { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36' };\nif (c) h['Cookie'] = c;\nJSON.stringify(h);\n</js>",
+  "lastUpdateTime": "1796619677934",
+  "loginUrl": "http://login.milubook.com/login/www",
+  "respondTime": 180000,
+  "ruleBookInfo": {
+    "author": ".cover-breadcrumb a.author@text",
+    "coverUrl": "#htmlbookinfo .pic img@src",
+    "intro": "div.summary>pre:nth-child(2)@text",
+    "name": "#htmlbookinfo .hd h2@text",
+    "tocUrl": "a[href$=\"/list\"]@href"
+  },
+  "ruleContent": {
+    "content": "<js>\nvar h = String(result);\nvar out = '';\nvar i = h.indexOf('id=\"htmlContent\"');\nif (i >= 0) {\n  var seg = h.substring(h.indexOf('>', i) + 1);\n  var e = seg.indexOf('id=\"nexdiv\"');\n  if (e > 0) seg = seg.substring(0, e);\n  seg = seg.replace(/<br\\s*\\/?>/gi, '\\n');\n  seg = seg.replace(/<\\/p>/gi, '\\n');\n  seg = seg.replace(/<[^>]+>/g, '');\n  seg = seg.replace(/&nbsp;/g, ' ').replace(/&ldquo;/g, '“').replace(/&rdquo;/g, '”').replace(/&hellip;/g, '…').replace(/&mdash;/g, '—').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '\"').replace(/&#39;/g, \"'\");\n  var raw = seg.split('\\n');\n  var keep = [];\n  for (var n = 0; n < raw.length; n++) {\n    var line = raw[n].replace(/[ \\t\\u3000\\u00a0]+/g, ' ').trim();\n    if (line.length > 0) keep.push(line);\n  }\n  out = keep.join('\\n');\n}\nif (out.length < 10) {\n  out = '（本章正文暂时取不到：极可能是 VIP 付费章节，需要先在本书源登录页登录并订阅/购买后才能阅读全文。）';\n}\nout\n</js>"
+  },
+  "ruleExplore": {
+    "author": "a>p:nth-child(3)@text##^[\\s\\S]*?作者：##",
+    "bookList": "ul#htmlList li",
+    "bookUrl": "a@href##m\\.milubook\\.com##www.milubook.com",
+    "coverUrl": "img.book_cover@src",
+    "name": "p.book_title@text"
+  },
+  "ruleSearch": {
+    "author": "div>p:nth-child(2)@text##^[\\s\\S]*?作者：####\\s*\\[.*$##",
+    "bookList": "ul#htmlList li",
+    "bookUrl": "a.name@href##^https:##http:",
+    "coverUrl": "img@src",
+    "name": "a.name@text"
+  },
+  "ruleToc": {
+    "chapterList": "ul#htmlChapterList li a.name",
+    "chapterName": "@text##\\s*\\[VIP\\]\\s*$##",
+    "chapterUrl": "@href##^https:##http:"
+  },
+  "searchUrl": "http://s.milubook.com/?key={{key}}&act=search&page={{page}}"
+}

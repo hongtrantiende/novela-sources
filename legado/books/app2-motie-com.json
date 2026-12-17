@@ -1,0 +1,57 @@
+{
+  "bookSourceComment": "Nguồn truyện chữ app2.motie.com, lấy từ kho YCK id 8347. Đã test đạt đủ 5 mốc Search/Explore/Info/Toc/Content trên điện thoại ngày 17-12-2026. Chương trả phí cần nạp tiền trên trang; có trang đăng nhập. Tab Khám phá gốc dạng title::url đã chuyển thành mảng JSON, tiêu đề đã dịch sang tiếng Việt.",
+  "bookSourceGroup": "Tiếng Trung",
+  "bookSourceName": "motie",
+  "bookSourceType": 0,
+  "bookSourceUrl": "https://app2.motie.com",
+  "customOrder": 57,
+  "enabled": true,
+  "enabledCookieJar": true,
+  "enabledExplore": true,
+  "exploreUrl": "[{\"title\": \"Bảng bán chạy\", \"url\": \"https://app2.motie.com/ranking?rankType=9&pageNo={{page}}\"}, {\"title\": \"Bảng lượt xem\", \"url\": \"https://app2.motie.com/ranking?rankType=10&pageNo={{page}}\"}, {\"title\": \"Bảng tặng thưởng\", \"url\": \"https://app2.motie.com/ranking?rankType=11&pageNo={{page}}\"}, {\"title\": \"Bảng đề cử\", \"url\": \"https://app2.motie.com/ranking?rankType=12&pageNo={{page}}\"}, {\"title\": \"Bảng đọc hot\", \"url\": \"https://app2.motie.com/ranking?rankType=15&pageNo={{page}}\"}]",
+  "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 13; Pixel 7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Mobile Safari/537.36\",\"os\":\"wap\",\"Referer\":\"https://m.laikan.com/\",\"Cookie\":\"{{java.getCookie('https://m.laikan.com')}}\"}",
+  "lastUpdateTime": "1796856731110",
+  "loginUrl": "https://m.laikan.com/login",
+  "ruleBookInfo": {
+    "author": "$.data.authorName",
+    "coverUrl": "$.data.icon",
+    "intro": "$.data.introduce",
+    "kind": "$.data.sortName",
+    "lastChapter": "$.data.lastChapterList[-1].name",
+    "name": "$.data.name",
+    "tocUrl": "<js>(function(){ var u = String(baseUrl); var m = u.match(/books\\/(\\d+)/); return m ? 'https://app2.motie.com/books/' + m[1] + '/chapters' : u; })()</js>",
+    "wordCount": "$.data.words"
+  },
+  "ruleContent": {
+    "content": "<js>\n(function () {\nvar raw = String(result);\nif (raw.charAt(0) === '<') { raw = raw.replace(/^[\\s\\S]*?<body[^>]*>/i, '').replace(/<\\/body>[\\s\\S]*$/i, ''); }\nvar res = JSON.parse(raw.trim());\nvar d = res.data || {};\nvar txt = d.content || \"\";\nif (d.key && d.code) {\n  var key = String(d.key), code = String(d.code);\n  var digits = code.split(\"\");\n  var sum = 0;\n  for (var z = 0; z < digits.length; z++) sum += parseInt(digits[z]);\n  var sm = String(sum).split(\"\");\n  var i0 = parseInt(sm[0]), i1 = sm.length > 1 ? parseInt(sm[1]) : -1;\n  if (i1 < 0) { i0 = 0; i1 = sum; }\n  var del = function (s, p) { return s.substr(0, p) + s.substring(p + 1); };\n  if (i0 < i1) { key = del(key, i0); key = del(key, i1); }\n  else { key = del(key, i1); key = del(key, i0); }\n  var r = parseInt(digits[0]), s1 = parseInt(digits[1]), u1 = parseInt(digits[2]), c1 = parseInt(digits[3]);\n  var len = key.length, dd = Math.ceil(len / r), p = [];\n  for (var f = 0; f < len; f++) if (f % r === 0) p.push(key.substr(f, r));\n  var rot = function (arr, k) { if (Math.abs(k) > arr.length) k = k % arr.length; return arr.slice(-k).concat(arr.slice(0, -k)); };\n  var flat = function (a) { var o = []; for (var i = 0; i < a.length; i++) { if (a[i] instanceof Array) { var t = flat(a[i]); for (var j = 0; j < t.length; j++) o.push(t[j]); } else o.push(a[i]); } return o; };\n  if (s1 === u1) {\n    var m = s1 > dd ? s1 % dd : s1;\n    var v = Math.floor(dd / m);\n    var g = null;\n    if (len % r !== 0) { g = p[p.length - 1]; p = p.slice(0, p.length - 1); }\n    var b = [[]], x = 0;\n    for (var i2 = 0; i2 < p.length; i2++) { if (i2 % m === 0 && i2 !== 0) b[++x] = []; b[x].push(p[i2]); }\n    var k2 = (m === 1) ? c1 : c1 % m;\n    if (k2 && v % 2 === 1) {\n      for (var gi = 0; gi < b.length; gi++) {\n        if (b[gi].length === m) {\n          for (var ei = 0; ei < b[gi].length; ei++) {\n            if (b[gi][ei] !== undefined && b[gi][ei] !== null) b[gi][ei] = rot(b[gi][ei].split(\"\"), k2).join(\"\");\n          }\n        }\n      }\n    }\n    if (c1 % dd) {\n      for (var gi2 = 0; gi2 < b.length; gi2++) { if (b[gi2].length === m) b[gi2] = rot(b[gi2], k2); }\n    }\n    key = flat(b).join(\"\") + (g ? g : \"\");\n  } else {\n    var O = s1 % dd, T = u1 % dd, E = Math.min(O, T), L = Math.max(O, T);\n    if (p[O].length !== p[T].length) {\n      var I = p[L].length, C = key.substr(0, E * r + I), A = key.substr(E * r + I);\n      p = [];\n      for (var j1 = 0; j1 < C.length; j1++) if (j1 % r === 0) p.push(C.substr(j1, r));\n      for (var j2 = 0; j2 < A.length; j2++) if (j2 % r === 0) p.push(A.substr(j2, r));\n    }\n    var tmp = p[O]; p[O] = p[T]; p[T] = tmp;\n    key = p.join(\"\");\n  }\n  try {\n    var ivb = java.strToBytes(\"JoN8Ypjqti3hAnyZ\");\n    var kb = java.hexDecodeToByteArray(key);\n    var sc = java.createSymmetricCrypto(\"AES/CBC/PKCS5Padding\", kb, ivb);\n    txt = String(sc.decryptStr(d.content));\n  } catch (e1) {\n    try {\n      txt = String(java.aesBase64DecodeToString(d.content, key, \"AES/CBC/PKCS5Padding\", \"JoN8Ypjqti3hAnyZ\", \"hex\", \"utf8\"));\n    } catch (e2) {\n      txt = \"DECRYPT_FAIL \" + e1 + \" / \" + e2;\n    }\n  }\n}\nreturn String(txt).replace(/<br\\s*\\/?>/gi, \"\\n\").replace(/&nbsp;/g, \" \");\n})()\n</js>"
+  },
+  "ruleExplore": {
+    "author": "$.authorName",
+    "bookList": "$.data.bookList[*]",
+    "bookUrl": "$.id##(\\d+)##https://app2.motie.com/books/$1/detail",
+    "coverUrl": "$.icon",
+    "intro": "$.introduce",
+    "kind": "$.sortName",
+    "lastChapter": "$.lastChapterName",
+    "name": "$.name",
+    "wordCount": "$.words"
+  },
+  "ruleSearch": {
+    "author": "$.authorName",
+    "bookList": "$.data.bookList[*]",
+    "bookUrl": "$.id##(\\d+)##https://app2.motie.com/books/$1/detail",
+    "coverUrl": "$.icon",
+    "intro": "$.introduce",
+    "kind": "$.sortName",
+    "lastChapter": "$.lastChapterName",
+    "name": "$.name",
+    "wordCount": "$.words"
+  },
+  "ruleToc": {
+    "chapterList": "$.data.data[?(@.volume==false)]",
+    "chapterName": "$.name",
+    "chapterUrl": "$.id##(\\d+)##https://app2.motie.com/chapters/$1/content"
+  },
+  "searchUrl": "https://app2.motie.com/search?word={{key}}&pageNo={{page}}&pageSize=20",
+  "weight": 0
+}

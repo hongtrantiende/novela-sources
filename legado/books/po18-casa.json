@@ -1,0 +1,47 @@
+{
+  "bookSourceComment": "Nguồn truyện chữ www.po18.casa, lấy từ kho YCK id 8397. Đã test đạt đủ 5 mốc Search/Explore/Info/Toc/Content trên điện thoại ngày 17-12-2026. Tab Khám phá gốc dạng title::url đã chuyển thành mảng JSON, tiêu đề đã dịch sang tiếng Việt.",
+  "bookSourceGroup": "Tiếng Trung",
+  "bookSourceName": "po18",
+  "bookSourceType": 0,
+  "bookSourceUrl": "https://www.po18.casa",
+  "concurrentRate": "",
+  "customOrder": 49,
+  "enabled": true,
+  "enabledCookieJar": false,
+  "enabledExplore": true,
+  "exploreUrl": "[{\"title\": \"Tất cả\", \"url\": \"https://www.po18.casa/sort/0/{{page}}.html\"}, {\"title\": \"Ngôn tình học đường\", \"url\": \"https://www.po18.casa/sort/1/{{page}}.html\"}, {\"title\": \"Ngôn tình đô thị\", \"url\": \"https://www.po18.casa/sort/2/{{page}}.html\"}, {\"title\": \"Ngôn tình cổ đại\", \"url\": \"https://www.po18.casa/sort/3/{{page}}.html\"}, {\"title\": \"Lãng mạn\", \"url\": \"https://www.po18.casa/sort/4/{{page}}.html\"}, {\"title\": \"Đam mỹ\", \"url\": \"https://www.po18.casa/sort/5/{{page}}.html\"}, {\"title\": \"Bách hợp\", \"url\": \"https://www.po18.casa/sort/6/{{page}}.html\"}, {\"title\": \"Đồng nhân\", \"url\": \"https://www.po18.casa/sort/7/{{page}}.html\"}, {\"title\": \"Kỳ huyễn huyền huyễn\", \"url\": \"https://www.po18.casa/sort/8/{{page}}.html\"}, {\"title\": \"Võng du cạnh kỹ\", \"url\": \"https://www.po18.casa/sort/9/{{page}}.html\"}, {\"title\": \"Khoa huyễn dị năng\", \"url\": \"https://www.po18.casa/sort/10/{{page}}.html\"}, {\"title\": \"Kinh khủng linh dị\", \"url\": \"https://www.po18.casa/sort/11/{{page}}.html\"}, {\"title\": \"Trinh thám kinh dị\", \"url\": \"https://www.po18.casa/sort/12/{{page}}.html\"}, {\"title\": \"Võ hiệp tiên hiệp\", \"url\": \"https://www.po18.casa/sort/13/{{page}}.html\"}, {\"title\": \"Lịch sử quân sự\", \"url\": \"https://www.po18.casa/sort/14/{{page}}.html\"}, {\"title\": \"Xuyên không trọng sinh\", \"url\": \"https://www.po18.casa/sort/15/{{page}}.html\"}, {\"title\": \"Tổng hợp khác\", \"url\": \"https://www.po18.casa/sort/16/{{page}}.html\"}]",
+  "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 14; SM-S918B) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36\",\"Referer\":\"https://www.po18.casa/\",\"Accept-Language\":\"zh-CN,zh;q=0.9\"}",
+  "lastUpdateTime": "1796991081794",
+  "ruleBookInfo": {
+    "author": ".booktag a.red@text",
+    "coverUrl": ".bookintro img.thumbnail@src",
+    "intro": ".bookintro@text",
+    "lastChapter": ".bookchapter@text",
+    "name": "h1.booktitle@text",
+    "tocUrl": ""
+  },
+  "ruleContent": {
+    "content": "#rtext@html##<a[^>]*>↑返回顶部↑</a>##",
+    "nextContentUrl": "#linkNext@href##^https?://[^/]+/modules/.*$##"
+  },
+  "ruleExplore": {
+    "author": "div.author:nth-child(2)@text##作者：##",
+    "bookList": "div.bookbox",
+    "bookUrl": "h4.bookname a@href",
+    "intro": "div.update@text##简介：##",
+    "name": "h4.bookname a@text"
+  },
+  "ruleSearch": {
+    "author": "div.author:nth-child(2)@text##作者：##",
+    "bookList": "div.bookbox",
+    "bookUrl": "h4.bookname a@href",
+    "intro": "div.update@text##简介：##",
+    "name": "h4.bookname a@text"
+  },
+  "ruleToc": {
+    "chapterList": "#list-chapterAll dd a",
+    "chapterName": "@text",
+    "chapterUrl": "@href"
+  },
+  "searchUrl": "https://www.po18.casa/modules/article/search.php?searchkey={{key}}&action=login&searchtype=all"
+}

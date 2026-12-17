@@ -1,0 +1,54 @@
+{
+  "bookSourceComment": "Nguồn truyện chữ www.aishuw.com, lấy từ kho YCK id 8382. Đã test đạt đủ 5 mốc Search/Explore/Info/Toc/Content trên điện thoại ngày 17-12-2026. Tab Khám phá gốc dạng title::url đã chuyển thành mảng JSON, tiêu đề đã dịch sang tiếng Việt.",
+  "bookSourceGroup": "Tiếng Trung",
+  "bookSourceName": "aishuw",
+  "bookSourceType": 0,
+  "bookSourceUrl": "https://www.aishuw.com",
+  "bookUrlPattern": "https://www\\.aishuw\\.com/\\d+/\\d+/$",
+  "customOrder": 53,
+  "enabled": true,
+  "enabledCookieJar": false,
+  "enabledExplore": true,
+  "exploreUrl": "[{\"title\": \"Huyền huyễn\", \"url\": \"https://www.aishuw.com/list1/\"}, {\"title\": \"Võ hiệp\", \"url\": \"https://www.aishuw.com/list2/\"}, {\"title\": \"Đô thị\", \"url\": \"https://www.aishuw.com/list3/\"}, {\"title\": \"Lịch sử\", \"url\": \"https://www.aishuw.com/list4/\"}, {\"title\": \"Võng du\", \"url\": \"https://www.aishuw.com/list5/\"}, {\"title\": \"Khoa huyễn\", \"url\": \"https://www.aishuw.com/list6/\"}, {\"title\": \"Ngôn tình\", \"url\": \"https://www.aishuw.com/list7/\"}, {\"title\": \"Khác\", \"url\": \"https://www.aishuw.com/list8/\"}, {\"title\": \"Xếp hạng\", \"url\": \"https://www.aishuw.com/top/\"}, {\"title\": \"Hoàn bản\", \"url\": \"https://www.aishuw.com/full/\"}]",
+  "header": "{\"User-Agent\":\"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36\",\"Referer\":\"https://www.aishuw.com/\"}",
+  "lastUpdateTime": "1796930530586",
+  "respondTime": 180000,
+  "ruleBookInfo": {
+    "author": ".book_info .options li:nth-of-type(1) a@text",
+    "coverUrl": ".book_info img.img-thumbnail@src##^/##https://www.aishuw.com/",
+    "intro": "#intro_pc@text##您要是觉得[\\s\\S]*$##",
+    "kind": "div.title a:nth-of-type(2)@text",
+    "lastChapter": ".book_info .options li:nth-of-type(5) a@text",
+    "name": ".book_info h1@text"
+  },
+  "ruleContent": {
+    "content": "article@html##第\\(\\d+/\\d+\\)页##",
+    "nextContentUrl": "<js>\nvar h = java.getString('#next1@href');\nif (h && /_\\d+\\.html$/.test(h)) {\n  result = (h.charAt(0) === '/') ? ('https://www.aishuw.com' + h) : h;\n} else {\n  result = '';\n}\n</js>"
+  },
+  "ruleExplore": {
+    "author": "dd:nth-of-type(2) span@text",
+    "bookList": ".box.hot dl",
+    "bookUrl": "dd h3 a@href",
+    "coverUrl": "dt img@src##^/##https://www.aishuw.com/",
+    "kind": "<js>\nvar t = java.getString('dd h3 a@text');\nvar m = t ? t.match(/^\\[(.*?)\\]/) : null;\nresult = m ? m[1] : '';\n</js>",
+    "lastChapter": "dd:nth-of-type(5) a@text",
+    "name": "dd h3 a@text##^\\[.*?\\]##"
+  },
+  "ruleSearch": {
+    "author": "dd:nth-of-type(2) span@text",
+    "bookList": ".box.hot dl",
+    "bookUrl": "dd h3 a@href",
+    "coverUrl": "dt img@src##^/##https://www.aishuw.com/",
+    "kind": "<js>\nvar t = java.getString('dd h3 a@text');\nvar m = t ? t.match(/^\\[(.*?)\\]/) : null;\nresult = m ? m[1] : '';\n</js>",
+    "lastChapter": "dd:nth-of-type(5) a@text",
+    "name": "dd h3 a@text##^\\[.*?\\]##"
+  },
+  "ruleToc": {
+    "chapterList": ".book_list2 ul li a",
+    "chapterName": "@text",
+    "chapterUrl": "@href##^/##https://www.aishuw.com/",
+    "nextTocUrl": "<js>\nvar b = baseUrl;\nvar m = b.match(/index_(\\d+)\\.html$/);\nvar n = m ? parseInt(m[1], 10) + 1 : 2;\nvar dir = b.replace(/index_\\d+\\.html$/, '');\nvar t = java.getString('.pages li.disabled a@text');\nvar tot = 0;\nif (t) { var arr = String(t).split(\"/\"); if (arr.length === 2) { tot = parseInt(arr[1], 10); } }\nresult = (tot > 0 && n <= tot) ? (dir + 'index_' + n + '.html') : '';\n</js>"
+  },
+  "searchUrl": "https://www.aishuw.com/search.php?q={{key}}",
+  "weight": 0
+}

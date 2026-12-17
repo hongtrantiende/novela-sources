@@ -1,0 +1,47 @@
+{
+  "bookSourceComment": "Nguồn truyện chữ www.po18dd.com, lấy từ kho YCK id 8345. Đã test đạt đủ 5 mốc Search/Explore/Info/Toc/Content trên điện thoại ngày 17-12-2026. Tiêu đề tab Khám phá đã dịch sang tiếng Việt.",
+  "bookSourceGroup": "Tiếng Trung",
+  "bookSourceName": "po18dd",
+  "bookSourceType": 0,
+  "bookSourceUrl": "https://www.po18dd.com",
+  "customOrder": 58,
+  "enabled": true,
+  "enabledExplore": true,
+  "enabledSearch": true,
+  "exploreUrl": "[{\"title\": \"Huyền huyễn kỳ huyễn\", \"url\": \"/sort/1/{{page}}.html\"}, {\"title\": \"Võ hiệp tiên hiệp\", \"url\": \"/sort/2/{{page}}.html\"}, {\"title\": \"Đời sống đô thị\", \"url\": \"/sort/3/{{page}}.html\"}, {\"title\": \"Lịch sử quân sự\", \"url\": \"/sort/4/{{page}}.html\"}, {\"title\": \"Trò chơi cạnh kỹ\", \"url\": \"/sort/5/{{page}}.html\"}, {\"title\": \"Khoa huyễn tương lai\", \"url\": \"/sort/6/{{page}}.html\"}, {\"title\": \"Kinh khủng huyền nghi\", \"url\": \"/sort/7/{{page}}.html\"}, {\"title\": \"Tổng hợp khác\", \"url\": \"/sort/18/{{page}}.html\"}]",
+  "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 14; 23127PN0CC Build/UKQ1.230804.001; wv) AppleWebKit/537.36 (KHTML, like Gecko) Version/4.0 Chrome/120.0.6099.230 Mobile Safari/537.36\",\"Referer\":\"https://www.po18dd.com/\"}",
+  "lastUpdateTime": "1796856392580",
+  "ruleBookInfo": {
+    "author": "meta[property=og:novel:author]@content",
+    "coverUrl": "meta[property=og:image]@content",
+    "intro": "meta[property=og:description]@content",
+    "kind": "meta[property=og:novel:category]@content",
+    "lastChapter": "meta[property=og:novel:latest_chapter_name]@content",
+    "name": "meta[property=og:novel:book_name]@content"
+  },
+  "ruleContent": {
+    "content": "#acontent@html"
+  },
+  "ruleExplore": {
+    "author": ".s5@text",
+    "bookList": ".l ul li",
+    "bookUrl": ".s2 a@href",
+    "lastChapter": ".s3 a@text",
+    "name": ".s2 a@text"
+  },
+  "ruleSearch": {
+    "author": "<js>\nvar v = String(java.getString('.c_tag .c_value@text'));\nvar parts = v.split('\\n');\nvar out = '';\nif (parts.length > 0) out = String(parts[0]).trim();\nout;\n</js>",
+    "bookList": "#jieqi_page_contents .c_row",
+    "bookUrl": ".c_subject a@href",
+    "coverUrl": ".fl img@src",
+    "intro": ".c_description@text",
+    "lastChapter": ".c_tag .c_value a@text",
+    "name": ".c_subject a@text"
+  },
+  "ruleToc": {
+    "chapterList": "<js>\nvar s = String(result);\nvar arr = [];\nvar parts = s.split('<dt>');\nif (parts.length > 1) {\n  var seg = parts[parts.length - 1];\n  var e = seg.indexOf('</dl>');\n  if (e > 0) seg = seg.substring(0, e);\n  var d = org.jsoup.Jsoup.parse('<dl>' + seg + '</dl>');\n  var as = d.select('dd a');\n  for (var k = 0; k < as.size(); k++) {\n    var a = as.get(k);\n    var href = String(a.attr('href'));\n    var ps = href.split('/');\n    var last = ps[ps.length - 1];\n    var cid = last.split('.')[0];\n    var bid = ps[ps.length - 2];\n    if (bid && cid) a.attr('href', 'https://m.po18dd.com/book/' + bid + '/' + cid + '.html');\n    arr.push(a);\n  }\n}\narr;\n</js>",
+    "chapterName": "@text",
+    "chapterUrl": "@href"
+  },
+  "searchUrl": "https://www.po18dd.com/modules/article/search.php,{\"method\":\"POST\",\"body\":\"searchtype=articlename&searchkey={{key}}\",\"charset\":\"utf-8\"}"
+}
