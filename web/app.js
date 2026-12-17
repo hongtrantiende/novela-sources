@@ -374,10 +374,9 @@ function renderImportLinks() {
   for (const [label, href, kind] of targets) {
     const row = [
       el("span", { text: label }),
-      el("button", {
+      el("a", {
         class: "btn small primary",
-        type: "button",
-        dataset: { installkind: kind, installurl: href },
+        href: installLinkFor(href, kind),
         text: "Cài",
       }),
       el("a", { href, target: "_blank", rel: "noopener", text: "mở" }),
@@ -454,39 +453,8 @@ function installLinkFor(url, kind) {
   return `legado://import/${type}?src=${encodeURIComponent(url)}`;
 }
 
-/* vBook (1.3.8+) có engine Legado và nhận repo JSON dạng book source list, nhưng chỉ đăng ký
-   scheme vbookapp:// chứ không nhận legado://. Link dưới thêm cả kho vào Kho lưu trữ của vBook. */
-function vbookRepoLink(url) {
-  return `vbookapp://install-source?url=${encodeURIComponent(url)}`;
-}
-
 function installLink(item) {
   return installLinkFor(sourceFileUrl(item), item.kind);
-}
-
-let pendingInstall = { legado: [], vbook: "" };
-
-function openInstallChooser(options) {
-  pendingInstall = {
-    legado: (options.legado || []).filter(Boolean),
-    vbook: options.vbook || "",
-  };
-  $("installTitle").textContent = options.title || "Chọn ứng dụng";
-  $("installHint").textContent = options.hint || "";
-  $("installLegado").hidden = pendingInstall.legado.length === 0;
-  $("installVbook").hidden = !pendingInstall.vbook;
-  $("installVbookNote").hidden = !pendingInstall.vbook;
-  $("installSheet").hidden = false;
-  $("installScrim").hidden = false;
-  $("sheet").hidden = true;
-  $("sheetScrim").hidden = true;
-  $("selBar").hidden = true;
-}
-
-function closeInstallChooser() {
-  $("installSheet").hidden = true;
-  $("installScrim").hidden = true;
-  updateSelBar();
 }
 
 function openLinks(links) {
@@ -521,15 +489,6 @@ function selectedLinks() {
   return [...byKind.entries()].map(([kind, urls]) => installLinkFor(urls.join("\n"), kind));
 }
 
-function openAllChooser() {
-  openInstallChooser({
-    title: "Cài cả kho nguồn",
-    hint: "Chọn ứng dụng nhận nguồn.",
-    legado: [installLinkFor(rawUrl(PATHS.book), "book")],
-    vbook: rawUrl(PATHS.book),
-  });
-}
-
 function openSheet(item) {
   if (!item) return;
   sheetId = item.id;
@@ -538,7 +497,7 @@ function openSheet(item) {
   const url = sourceFileUrl(item);
   $("sheetUrlText").textContent = url;
   $("sheetUrl").dataset.url = url;
-  $("sheetInstall").dataset.item = item.id;
+  $("sheetInstall").href = installLink(item);
   $("sheet").hidden = false;
   $("sheetScrim").hidden = false;
   $("selBar").hidden = true;
@@ -560,13 +519,7 @@ function toggleSelect(id) {
 function installSelected() {
   const items = state.items.filter((item) => state.selected.has(item.id));
   if (!items.length) return;
-  const links = selectedLinks();
-  openInstallChooser({
-    title: `Cài ${items.length} nguồn đã chọn`,
-    hint: "Chọn ứng dụng nhận nguồn.",
-    legado: links,
-    vbook: rawUrl(PATHS.book),
-  });
+  openLinks(selectedLinks());
 }
 
 function closeSheet() {
@@ -729,18 +682,6 @@ function bindEvents() {
     const btn = event.target.closest("[data-copylink]");
     if (btn) {
       copyText(btn.dataset.copylink, "Đã copy link nguồn");
-      return;
-    }
-    const install = event.target.closest("[data-installurl]");
-    if (install) {
-      const kind = install.dataset.installkind;
-      const url = install.dataset.installurl;
-      openInstallChooser({
-        title: kind === "book" ? "Cài cả kho nguồn" : "Cài nguồn RSS",
-        hint: "Chọn ứng dụng nhận nguồn.",
-        legado: [installLinkFor(url, kind)],
-        vbook: kind === "book" ? url : "",
-      });
     }
   });
   $("sheetClose").addEventListener("click", closeSheet);
@@ -764,33 +705,6 @@ function bindEvents() {
   $("sheetDownload").addEventListener("click", () => {
     downloadJson(state.items.find((item) => item.id === sheetId));
   });
-  $("sheetInstall").addEventListener("click", (event) => {
-    event.preventDefault();
-    const item = state.items.find((row) => row.id === sheetId);
-    if (!item) return;
-    openInstallChooser({
-      title: item.name,
-      hint: "Chọn ứng dụng nhận nguồn.",
-      legado: [installLink(item)],
-      vbook: item.kind === "book" ? rawUrl(PATHS.book) : "",
-    });
-  });
-  $("installAllBtn").addEventListener("click", (event) => {
-    event.preventDefault();
-    openAllChooser();
-  });
-  $("installLegado").addEventListener("click", () => {
-    const links = pendingInstall.legado;
-    closeInstallChooser();
-    openLinks(links);
-  });
-  $("installVbook").addEventListener("click", () => {
-    const url = pendingInstall.vbook;
-    closeInstallChooser();
-    if (url) window.location.href = vbookRepoLink(url);
-  });
-  $("installClose").addEventListener("click", closeInstallChooser);
-  $("installScrim").addEventListener("click", closeInstallChooser);
   $("selClear").addEventListener("click", () => {
     state.selected.clear();
     renderCards();
@@ -800,7 +714,6 @@ function bindEvents() {
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape") {
       closeSheet();
-      closeInstallChooser();
       $("donateSheet").hidden = true;
       $("donateScrim").hidden = true;
       $("groupPop").hidden = true;
