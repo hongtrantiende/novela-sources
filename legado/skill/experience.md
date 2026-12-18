@@ -2193,3 +2193,13 @@ tên nhân vật + cảnh giới** khi đã có phiên.
   mục "Rhino/Java trong rule Legado". Lưu ý khi debug: WS `bookSourceDebug` nhận `{tag, key}`, nếu bridge bật
   Basic auth thì client WS phải gửi header Authorization; `deleteBookSources` nhận mảng object source, không nhận
   URL string.
+
+## 51. Web nguồn sách/RSS: sửa render debug, xác nhận đổi URL, kiểm tra nguồn (18-12-2026)
+
+- **Bối cảnh:** rà trang Nguồn sách / Nguồn RSS của web app Novela-MD3; đối chiếu với APK mới (debug nguồn sách/RSS, xác nhận đổi URL, bảng Kiểm tra nguồn chỉ đọc). Tài liệu cập nhật đồng thời ở repo `novela-sources` và repo app.
+- **Lỗi log debug không cập nhật:** render Vue sinh `createElementBlock` (`p`) thiếu `openBlock` (`r`) làm Fragment có `dynamicChildren` rỗng nên bỏ qua mọi thay đổi con. Vùng SourceDebug phải dùng vnode thường (`g`/`createBaseVNode`) và bỏ `r()`; nơi khác vẫn dùng cặp `r`/`p` chuẩn.
+- **Quy ước key:** nguồn sách: Search/Info thô, Explore `Khám phá::URL`, Toc `++URL`, Content `--URL`; nguồn RSS: Search = từ khoá, Sort = `Phân loại::URL`, Content = URL thô hoặc `@js:` (không thêm `--`). Key trống mặc định `Của tôi`. WS `bookSourceDebug`/`rssSourceDebug` trả `source_not_found` nếu thiếu nguồn.
+- **Đổi URL nguồn:** cả lưu biểu mẫu lẫn bắt đầu gỡ lỗi phải hỏi xác nhận, sau đó lưu nguồn mới và xoá nguồn cũ theo `{bookSourceUrl}`; huỷ thì không gọi POST/WS.
+- **Kiểm tra nguồn:** `GET getSourceHealthSources` (`{id,name,group,enabled}`, id = md5(URL) cắt 24 hex thấp) và `POST checkSourceHealth` (`{id,keyword}` ≤200 ký tự) chạy tuần tự, tổng ≤55s, các bước search/detail/catalog/content (`ok/failed/skipped`, lý do/mẫu), trạng thái ok/slow/failed, lỗi invalidInput/busy/unavailable. UI chọn tối đa 5 nguồn, lưu lịch sử `localStorage` khoá `legado_source_health_v1:<baseURL>`, ẩn tab ở trang RSS.
+- **Kiểm chứng:** Playwright pass luồng book/RSS debug, draft + xác nhận đổi URL, health 35 nguồn (phân trang, lọc, tuần tự, lỗi, lịch sử); mock server web-dev có endpoint health tương ứng.
+- **Chắt sang đâu:** `creation/SKILL.md`, `creation/reference.md`, `creation/examples.md`, `devtools/SKILL.md`, `references/06-device-bridge.md`.

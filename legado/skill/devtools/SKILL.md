@@ -18,7 +18,7 @@ Mọi thao tác cài/sửa/test đều đi qua **dịch vụ web của app trên
 
 ## Bước 0b — Agent ở CLOUD / máy không cùng LAN: cầu nối Termux (cách đang dùng hiện nay)
 Sandbox cloud không vào được IP LAN của máy (NAT/4G). Chiều duy nhất sống là **máy gọi ra ngoài**:
-`app (Ktor 1122 HTTP / 1123 WS) -> Caddy :18080 (basic_auth) -> cloudflared quick tunnel -> https://<name>.trycloudflare.com`.
+`app (NanoHTTPD 1122 HTTP / 1123 WS) -> Caddy :18080 (basic_auth) -> cloudflared quick tunnel -> https://<name>.trycloudflare.com`.
 Tool: **`docs/dev/tools/novela-up`** (copy vào Termux, `pkg install -y caddy cloudflared curl`).
 
 1. Trên máy: `bash ~/novela-up` → script **in thẳng ra 3 dòng** `url = …`, `user = qoder`, `pass = …`
@@ -82,6 +82,9 @@ Tool: **`docs/dev/tools/novela-up`** (copy vào Termux, `pkg install -y caddy cl
       trước khi tới điện thoại; `=URL` là alias sạch cho trường hợp đó. Cùng quy ước ở 3 mốc còn lại
       (từ khoá trần = Search, `URL` = Info, `++URL` = Toc, `Nhãn::URL` = Explore).
   - còn lại → **Search** (theo từ khoá).
+  - Thiếu nguồn trong DB → WS trả `source_not_found` rồi đóng.
+- **RSS WebSocket** `ws://<IP>:1123/rssSourceDebug`, gửi `{"tag":"<rssSourceUrl>","key":"<...>"}` (`key` tuỳ chọn, thiếu thì dùng mặc định của nguồn): key là từ khoá → **Search**; `Phân loại::<URL>` → **Sort**; URL thô hoặc `@js:` → **Content**. Thiếu nguồn → `source_not_found`.
+- **Web trang SourceDebug** (mở `http://<IP>:<cổng>/`): chọn loại nguồn (sách/RSS), nguồn, target, key; log tiếng Việt theo giai đoạn, lọc log; đổi `bookSourceUrl` sẽ hỏi xác nhận rồi lưu mới/xoá nguồn cũ. Nguồn sách còn có tab **Kiểm tra nguồn** gọi `GET /getSourceHealthSources` và `POST /checkSourceHealth` (`{id,keyword}`; id = md5(URL) cắt 24 hex thấp; tối đa 5 nguồn chạy tuần tự, ≤200 ký tự, chỉ đọc, tổng 55s; kết quả bước search/detail/catalog/content + trạng thái ok/slow/failed; lỗi invalidInput/busy/unavailable).
 - Helper: **[scripts/ws_debug.ps1](scripts/ws_debug.ps1)** — `powershell -File ws_debug.ps1 -key '<...>'`, log ra `_wslog.txt` (UTF-8) rồi **đọc bằng Read tool** (console Windows hiện `???`/mojibake).
 - **Debug in-app:** nút **Gỡ lỗi nguồn** trong màn Sửa nguồn, chọn target + nhập URL/từ khoá.
 - **PC bị chặn tần suất** (~15 request) → ưu tiên test bằng debug trên máy (IP/UA thật).

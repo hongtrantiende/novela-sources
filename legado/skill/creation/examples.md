@@ -111,12 +111,15 @@ Giả sử nguồn trên Info ra `name` rỗng.
 6. Debug lại target Info → `name` đã ra đúng → chuyển sang target **Toc** (nhập cùng URL) kiểm `chapterList/chapterName/chapterUrl`.
 7. Target **Content**: nhập URL một chương → kiểm `content` sạch quảng cáo (nếu còn rác, chỉnh `replaceRegex`).
 8. Target **Search**: nhập từ khoá `test` → kiểm `bookList` + `bookUrl`.
-9. Bật **Dịch vụ web** (Cài đặt → Dịch vụ web) rồi mở `http://<IP-máy>:<cổng>/` trên PC để debug tương tự nhưng gõ rule thoải mái trên bàn phím — tiện khi rule dài.
-10. Khi cả 5 target đều ra đúng → quay lại danh sách nguồn → **Kiểm tra/Xác minh** nguồn (app tự mở 1 sách + 1 chương thật) → thấy "hợp lệ".
+9. Bật **Dịch vụ web** (Cài đặt → Dịch vụ web) rồi mở `http://<IP-máy>:<cổng>/` trên PC để debug tương tự nhưng gõ rule thoải mái trên bàn phím — tiện khi rule dài. Trang web nguồn sách có tab **Gỡ lỗi nguồn** (chọn nguồn, chọn target Search/Explore/Info/Toc/Content, key; đổi URL nguồn sẽ hỏi xác nhận trước khi lưu mới/xoá cũ; log tiếng Việt theo giai đoạn, có bộ lọc) và tab **Kiểm tra nguồn** (gọi `getSourceHealthSources` + `checkSourceHealth`, chọn tối đa 5 nguồn, nhập từ khoá ≤200 ký tự, chạy tuần tự từng nguồn, chỉ đọc; kết quả từng bước search→detail→catalog→content và lưu lịch sử localStorage). Key trống ở trang debug dùng mặc định `Của tôi`.
+10. Nguồn RSS debug trên cùng trang web (chọn nguồn RSS; ẩn tab Kiểm tra nguồn): key `Search` = từ khoá, `Sort` = `Phân loại::<URL>`, `Content` = URL hoặc `@js:`; WebSocket `/rssSourceDebug` nhận key tuỳ chọn.
+11. Khi cả 5 target đều ra đúng → quay lại danh sách nguồn → **Kiểm tra/Xác minh** nguồn (app tự mở 1 sách + 1 chương thật) → thấy "hợp lệ".
 
 ## 4) Ghi chú fork Novela-MD3
 - Màn "Sửa nguồn sách" là Compose với 6 tab: **Cơ bản / Tìm kiếm / Khám phá / Thông tin / Chương / Nội dung** (`BookSourceEditTab`), có nút **Gỡ lỗi nguồn** và menu (đăng nhập, tìm kiếm, cookie, tự hoàn thành, sao chép/dán nguồn, đặt biến nguồn).
-- Debug in-app dùng `Debug.startDebug(scope, source, key)` với key là URL/từ khoá; bản web dùng WebSocket (`BookSourceDebugWebSocket`) nhận `{"tag":"<bookSourceUrl>","key":"<URL>"}`.
+- Debug in-app dùng `Debug.startDebug(scope, source, key)` với key là URL/từ khoá; bản web dùng WebSocket (`BookSourceDebugWebSocket`) nhận `{"tag":"<bookSourceUrl>","key":"<URL>"}`. Nguồn sách: Search/Info key thô, Explore `Khám phá::URL`, Toc `++URL`, Content `--URL`. Nguồn RSS dùng `RssSourceDebugWebSocket` (`/rssSourceDebug`, key tuỳ chọn): Search key từ khoá, Sort `Phân loại::URL`, Content URL thô hoặc `@js:`; nguồn không có trong DB trả `source_not_found`.
+- Trên web, đổi `bookSourceUrl` của nguồn đã lưu (kể cả khi bấm Gỡ lỗi) sẽ hỏi xác nhận, sau đó lưu nguồn mới và xoá nguồn cũ theo `{bookSourceUrl}`.
+- Form sửa nguồn sách có thêm `Loại nguồn` (`bookSourceType`, bắt buộc chọn khi tạo mới); các trường mảng/enum gửi đúng kiểu JSON số/chuỗi mảng, không gửi nhãn hiển thị.
 - Sau khi tạo xong, có thể **Xuất nguồn** (JSON) để chia sẻ hoặc import hàng loạt.
 
 ## 5) Nguồn thật: Sáng Tác Việt (khám phá 3 thanh ngang + nội dung qua `java.evalWebView`)

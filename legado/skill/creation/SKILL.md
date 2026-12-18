@@ -39,6 +39,7 @@ Tìm kiếm (searchUrl + ruleSearch)    ┘                                     
 - `bookSourceGroup` — nhóm/tag. Dấu phân cách: phẩy hoặc chấm phẩy, kể cả dạng ký tự rộng của chúng
   (xem `constant/AppPattern.kt:39`, biến `splitGroupRegex`). Dùng dấu `;` như hai nguồn đang có là hợp lệ.
 - `bookSourceType` — 0 Văn bản, 1 Âm thanh, 2 Ảnh, 3 File, 4 Video (thường = 0).
+- Các trường kiểu **mảng/enum** khi sửa qua web/API phải gửi đúng kiểu JSON (`bookSourceType` là số; `exploreUrl`/`homepageModules`/`relatedBooks` là chuỗi JSON mảng; RSS `type`/`articleStyle` theo enum của app), không gửi chuỗi enum hiển thị.
 - `bookUrlPattern` — regex nhận diện URL chi tiết sách (vd `https://truyen\.example\.com/book/\d+`).
 - `enabled` / `enabledExplore` — bật nguồn / bật tab Khám phá.
 - `header` — request header (JSON, vd `{"User-Agent":"..."}`).
@@ -54,13 +55,13 @@ Dùng khi người dùng gõ từ khoá. Các trường: `bookList` (chọn mả
 Cấu trúc `bookList` + các trường giống Search (không có `checkKeyWord`), thêm `pageParam`. **`exploreUrl` (tab Cơ bản) nên dùng mảng JSON** `[{"title","url"},...]` (fork này **chuẩn hoá `&&` và xuống dòng thành khoảng trắng** nên chuỗi `Tên::URL&&…` dễ **dính thành 1 tab**). Muốn có **thanh ngang phân nhóm**: thêm kind tiêu đề chiếm trọn hàng bằng `style:{"layout_wrapBefore":true,"layout_flexBasisPercent":1}` (KHÔNG dùng `type:"text"` — kiểu đó là ô nhập). Chi tiết + ví dụ: **[experience.md](../experience.md) mục 7**.
 
 ### 4) Thông tin (Info) — `ruleBookInfo`
-Đọc trang chi tiết sách: `init` (js chạy trước), `name`, `author`, `intro`, `kind`, `lastChapter`, `updateTime`, `coverUrl`, `tocUrl` (URL mục lục — rất quan trọng), `wordCount`, `canReName`, `downloadUrls`, `relatedBooks`.
+Đọc trang chi tiết sách: `init` (js chạy trước), `name`, `author`, `intro`, `kind`, `lastChapter`, `updateTime`, `coverUrl`, `tocUrl` (URL mục lục — rất quan trọng), `wordCount`, `canReName`, `downloadUrls`, `relatedBooks` (mảng JSON tĩnh). Trang chủ dùng `homepageModules` (mảng JSON module: banner/ranking/grid/card/filter).
 
 ### 5) Chương (Toc) — `ruleToc`
 Đọc mục lục: `chapterList` (mảng chương), `chapterName`, `chapterUrl`, `isVolume` (có phải mục cấp cha?), `nextTocUrl` (phân trang mục lục), `formatJs`, `preUpdateJs`, `isVip`, `isPay`, `updateTime`.
 
 ### 6) Nội dung (Content) — `ruleContent`
-Đọc nội dung mỗi chương: `content` (phần thân chính), `title`, `subContent`, `nextContentUrl` (nối nhiều trang 1 chương), `replaceRegex` (xoá rác), `webJs`, `sourceRegex`, `imageStyle`, `imageDecode`, `payAction`, `callBackJs`.
+Đọc nội dung mỗi chương: `content` (phần thân chính), `title`, `subContent`, `nextContentUrl` (nối nhiều trang 1 chương), `replaceRegex` (xoá rác), `webJs`, `sourceRegex`, `imageStyle`, `imageDecode`, `payAction`, `callBackJs`, `themeAware` (đọc màu chữ/nền từ trang khi cần).
 
 ## Cú pháp rule cốt lõi (viết tắt — chi tiết ở reference.md)
 - **Kiểu chọn** bằng prefix: `@CSS:`, `@XPath:`, `@Json:` (hoặc bắt đầu `$`), `@Regex:` (hoặc bắt đầu `:`), `@Default:` (JSoup, mặc định). Ví dụ `@XPath://div[@class='txt']/text()`.
@@ -74,9 +75,11 @@ Cấu trúc `bookList` + các trường giống Search (không có `checkKeyWord
 - URL: `{{key}}` từ khoá, `<page>`/`{{page}}` trang, `{{bookUrl}}`...
 
 ## Cách TEST nguồn (3 cách)
-1. **Debug trong app (khuyên dùng):** Trong màn Sửa nguồn có nút **Gỡ lỗi nguồn** (`debug_source`), hoặc từ danh sách nguồn chọn **Phân tích/Gỡ lỗi**. Chọn **target**: `Search` / `Explore` / `Info` / `Toc` / `Content`, nhập **URL** (hoặc từ khoá với Search), chạy → xem log từng bước rule trả về gì để sửa.
-2. **Dịch vụ web qua IP LAN:** Bật **Dịch vụ web** trong app (Cài đặt → Dịch vụ web / Web service), app chạy HTTP+WebSocket (ktor) trên máy. Mở trình duyệt trên PC tới `http://<IP-máy>:<cổng>/` → trang **SourceDebug** chạy đúng luồng debug ở trên (gửi `{tag:<bookSourceUrl>, key:<URL>}`). Đây là cách "test bằng IP mạng / dịch vụ web".
-3. **Kiểm tra nguồn (check):** Từ danh sách nguồn → **Kiểm tra/Xác minh** để app tự tìm `checkKeyWord`, mở thử 1 sách + 1 chương, đánh dấu nguồn sống/chết.
+1. **Debug trong app (khuyên dùng):** Trong màn Sửa nguồn có nút **Gỡ lỗi nguồn** (`debug_source`), hoặc từ danh sách nguồn chọn **Phân tích/Gỡ lỗi**. Chọn **target**: `Search` / `Explore` / `Info` / `Toc` / `Content`, nhập **URL** (hoặc từ khoá với Search), chạy → xem log từng bước rule trả về gì để sửa. Đổi `bookSourceUrl` trong lúc đang có nguồn cũ trong DB sẽ hỏi xác nhận trước khi lưu nguồn mới và xoá nguồn cũ.
+2. **Dịch vụ web qua IP LAN:** Bật **Dịch vụ web** trong app (Cài đặt → Dịch vụ web / Web service), app chạy HTTP bằng **NanoHTTPD** và WebSocket trên máy. Mở trình duyệt trên PC tới `http://<IP-máy>:<cổng>/` → trang **SourceDebug** chạy đúng luồng debug ở trên. Trang web có chọn nguồn + target, ô key, nút **Bắt đầu/Gỡ lỗi** (đổi URL nguồn sẽ hỏi xác nhận), log tiếng Việt theo giai đoạn, bộ lọc log; key trống dùng từ khoá mặc định `Của tôi`.
+   - Nguồn sách: `Search` gửi `{tag:<bookSourceUrl>, key:<từ khoá>}`; `Explore` key `Khám phá::<URL>`; `Toc` key `++<URL>`; `Content` key `--<URL>`; `Info` gửi URL tuyệt đối. WebSocket `/bookSourceDebug`.
+   - Nguồn RSS: WebSocket `/rssSourceDebug` nhận `{"tag":<rssSourceUrl>,"key":...}` (key tuỳ chọn, thiếu thì dùng mặc định trong nguồn). Key `Search` = từ khoá, `Sort` = `Phân loại::<URL>`, `Content` = URL bài/Chương hoặc chuỗi `@js:`. Thiếu nguồn trong DB, WS trả `source_not_found`.
+3. **Kiểm tra nguồn (tab "Kiểm tra nguồn" trên trang web nguồn sách):** Gọi `GET getSourceHealthSources` để lấy danh sách nguồn sách (`id` 24 ký tự hex thấp = md5(bookSourceUrl) cắt 24, kèm tên/nhóm/enabled), rồi `POST checkSourceHealth` với `{id, keyword}` (tối đa 200 ký tự; chọn tối đa 5 nguồn, kiểm tra tuần tự từng nguồn, chỉ đọc không sửa nguồn). Kết quả trả các bước `search → detail → catalog → content` (mỗi bước `ok/failed/skipped`, thời gian, số lượng/mẫu); trạng thái tổng `ok/slow/failed`; lỗi `invalidInput/busy/unavailable`. Lịch sử lưu ở `localStorage` khoá `legado_source_health_v1:<baseURL>`. Kết nối nguồn thất bại báo lý do (`noSearch`, `noBooks`, `noChapters`, `noReadableChapter`, `noContentRule`, `noContent`, `unsupported`, `disabled`...).
 
 ### Checklist test một nguồn mới
 ```

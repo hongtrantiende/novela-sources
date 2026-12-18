@@ -3,7 +3,7 @@
 ## A. Kiến trúc đang dùng (agent ở cloud)
 
 Sandbox không vào được IP LAN của máy ⇒ chiều duy nhất sống là **máy gọi ra ngoài**:
-`app (Ktor 1122 HTTP / 1123 WS) -> Caddy :18080 (basic_auth) -> cloudflared quick tunnel -> https://<ten>.trycloudflare.com`
+`app (NanoHTTPD 1122 HTTP / 1123 WS) -> Caddy :18080 (basic_auth) -> cloudflared quick tunnel -> https://<ten>.trycloudflare.com`
 
 Tool: **`docs/dev/tools/novela-up`** copy vào Termux (`pkg install -y caddy cloudflared curl`).
 

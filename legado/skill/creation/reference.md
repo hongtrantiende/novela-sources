@@ -8,7 +8,7 @@ Tài liệu này bám theo mã thật trong repo: `data/entities/BookSource.kt`,
 | `bookSourceUrl` | String (khoá chính) | URL gốc trang, có http/https. Dùng làm định danh nguồn. |
 | `bookSourceName` | String | Tên nguồn hiển thị. Đặt theo **nhãn chính của domain** trong `bookSourceUrl` (bỏ `www.`, cắt từ dấu chấm đầu, viết hoa chữ cái đầu): `https://docln.net` → `Docln`. Chi tiết: experience.md §10. |
 | `bookSourceGroup` | String? | Nhóm/tag, phân tách bằng `,`. |
-| `bookSourceType` | Int | 0 Văn bản · 1 Âm thanh · 2 Ảnh · 3 File · 4 Video. |
+| `bookSourceType` | Int | 0 Văn bản · 1 Âm thanh · 2 Ảnh · 3 File · 4 Video. Khi sửa qua web/API phải gửi số, không gửi nhãn hiển thị. |
 | `bookUrlPattern` | String? | Regex URL chi tiết sách (để app nhận diện `bookUrl` thuộc nguồn này). |
 | `customOrder` | Int | Thứ tự thủ công. |
 | `enabled` | Bool | Bật nguồn. |
@@ -23,7 +23,7 @@ Tài liệu này bám theo mã thật trong repo: `data/entities/BookSource.kt`,
 | `coverDecodeJs` | String? | JS giải mã byte ảnh bìa. |
 | `bookSourceComment` | String? | Ghi chú nguồn. |
 | `variableComment` | String? | Mô tả các biến tuỳ chỉnh (dùng với `{{var}}`). |
-| `exploreUrl` | String? | Danh mục Khám phá (xem mục D). |
+| `exploreUrl` | String? | Danh mục Khám phá (xem mục D); nên là chuỗi JSON mảng. |
 | `exploreScreen` | String? | Bộ lọc Khám phá. |
 | `ruleExplore` | ExploreRule? | Quy tắc Khám phá. |
 | `searchUrl` | String? | URL tìm kiếm, có `{{key}}` (xem mục D). |
@@ -34,7 +34,7 @@ Tài liệu này bám theo mã thật trong repo: `data/entities/BookSource.kt`,
 | `ruleReview` | ReviewRule? | Quy tắc bình luận từng đoạn. |
 | `eventListener` | Bool | Bật callback JS theo sự kiện. |
 | `customButton` | Bool | Nút tuỳ biến do nguồn điều khiển. |
-| `homepageModules` | String? | Mảng JSON module trang chủ (key/type=banner/ranking/grid/card/filter, title, args?, url?). |
+| `homepageModules` | String? | Chuỗi JSON mảng module trang chủ (key/type=banner/ranking/grid/card/filter, title, args?, url?). Gửi đúng chuỗi JSON mảng, không gửi mảng đã serialize hai lần. |
 
 ## B. Các trường trong từng rule
 ### ruleSearch (SearchRule) — kế thừa danh sách
@@ -47,7 +47,7 @@ Tài liệu này bám theo mã thật trong repo: `data/entities/BookSource.kt`,
 ### ruleToc (TocRule)
 `preUpdateJs`, `chapterList`, `chapterName`, `chapterUrl`, `formatJs`, `isVolume`, `isVip`, `isPay`, `updateTime`, `nextTocUrl`.
 ### ruleContent (ContentRule)
-`content`, `subContent` (phụ văn/lời nhạc, nối sau nội dung), `title`, `nextContentUrl` (trang kế của cùng chương), `webJs`, `sourceRegex`, `replaceRegex`, `imageStyle`, `imageDecode`, `payAction`, `callBackJs`.
+`content`, `subContent` (phụ văn/lời nhạc, nối sau nội dung), `title`, `nextContentUrl` (trang kế của cùng chương), `webJs`, `sourceRegex`, `replaceRegex`, `imageStyle`, `imageDecode`, `payAction`, `callBackJs`, `themeAware` (nhận biết màu chữ/nền của trang).
 ### ruleReview (ReviewRule) — bình luận đoạn
 `name`, `content`, `postList`, `authorName`, `filePath`, `headline`, `contentUrl`, `coverUrl`, `summary`, `resultList`, `voteCount`, `canReply` (tùy phiên bản).
 

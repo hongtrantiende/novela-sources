@@ -70,6 +70,7 @@ Mỗi mã phải kèm **tên trường rule** (`ruleToc.chapterList`) và **biê
 | Viết tab khám phá / searchUrl / phân trang | [references/05-explore-search.md](references/05-explore-search.md) |
 | Sandbox bị Cloudflare chắn, không lấy được HTML để khảo sát | [experience.md](experience.md) §29 — ép app in nguyên trang ra log cầu nối |
 | Cần bật cầu nối, đẩy nguồn, đọc log, đối chiếu DB | [references/06-device-bridge.md](references/06-device-bridge.md) |
+| Debug nguồn sách/RSS trên web, xác nhận đổi URL, kiểm tra nguồn (health API) | [experience.md](experience.md) §51; [creation/SKILL.md](creation/SKILL.md) |
 | Báo cáo lỗi / viết `bookSourceComment` | [references/07-error-codes.md](references/07-error-codes.md) |
 | Trước khi commit, push, giao file cho user | [references/08-repo-rules.md](references/08-repo-rules.md) |
 | Xem kho 30 file nguồn và trạng thái đo | [references/09-source-inventory.md](references/09-source-inventory.md) |
