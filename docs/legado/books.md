@@ -898,6 +898,37 @@ chữ Hán (bốn từ khoá ASCII `GV`, `BL`, `18`, `520` trả **0** thẻ). `
 
 **BÌA (sửa 14-12, `experience.md` §39).** User báo các tab không có bìa. Rule không sai — log cầu nối in đúng URL trong `data-src`; lỗi ở chỗ `pic.hfdqcn.cn` trả ảnh **đã mã hoá AES-128-CBC**: HTTP 200 nhưng `binary/octet-stream`, byte đầu `fa749cc2`, `auth_key` không bị chặn (key hết hạn vẫn trả cùng từng byte). Site tự giải trong `static/web/js/plugins/crypto-worker.js` (**194 317 B**) bằng key `f5d965df75336270` và iv `97b60394abc2fbe1`. Bốn biến thể request — bỏ header, `Accept: image/*`, thêm `Referer`, `Range: bytes=0-63` (máy chủ trả **206**) — **đều ra cùng ciphertext**, nên không có đường nào khác là tự giải. `coverUrl` của Khám phá, Tìm kiếm và Chi tiết cùng gọi một hàm `L()`: tải byte thô, `AES/CBC/PKCS5Padding`, xét magic để chọn `image/webp` / `image/jpeg` / `image/png`, trả `data:` URI, cache theo đường dẫn không tham số 86 400 s; nếu bytes không ra ảnh thì trả lại URL gốc. Hai ràng buộc chỉ máy thật mới báo: Response của Jsoup **không có** `byteBody` (`typeof` ra `undefined`), và `Packages.java.lang.reflect.Array.newInstance` không gọi được trong Rhino (`It is not a function, it is "object"`) — cửa duy nhất là `Packages.okhttp3.OkHttpClient` + `body().bytes()`. Số đo lạnh: 39/50/69 ms một ảnh (min/avg/max), tab `/gv/` 18 lời gọi **900 ms** / **363 456 B** / **484 886** ký tự URI (bản lớn nhất **183 643**), tab `/gv/tags/xiaoxianrou/` **1 142 ms** / **325 360 B**; cache nóng 18 lời **0,40 s**; cả tab Khám phá từ `Kích thước danh sách:17` đến `Tổng số sách:17` hết **2,50 s**, lời gọi ở màn chi tiết trúng cache còn **15 ms**. Byte kiểm chứng ngược từ log máy: webp 34 555 ký tự → 25 898 B `RIFF`+`VP8 `, jpeg 263 603 ký tự → 197 684 B `ffd8ffe0`. Video không bị mã hoá (`videoSrc` trên host khác trả `#EXTM3U`) nên việc phát không liên quan gì tới lỗi này.
 
+## Đọc chương mã hoá bằng reader ticket (`alicesw-com`, 18-12)
+
+Từ 12-2026 site `www.alicesw.com` (và các tuyến `alicesw5/6/7/8.homes`) chặn đọc chương bằng lớp reader
+ticket. Gọi thẳng `/api/v1/chapters/<so>` trả `403` với JSON `{"code":"READER_TICKET_REQUIRED","error":"..."}`
+khi thiếu ticket; thiếu User-Agent trình duyệt có thể trả `BOOK_SOURCE_BLOCKED`. Luồng đã dò từ bundle JS của
+site (module `42014` / chunk `2014.00e271fdf4925842.js`) và cài vào `legado/books/alicesw-com.json`:
+
+1. **Xin ticket:** `POST <base>/api/v1/reader/ticket` với body `{ts, nonce, sig}`:
+   - `ts = floor(Date.now()/1000)`, `nonce` là **16 ký tự hex**.
+   - `r = fnv1a("nb-rtk-v1:web-reader-1:" + ts + ":" + nonce)`
+   - `l = fnv1a("nb-rtk-v1#:" + nonce + ":" + ts + ":web-reader-1:" + r.toString(16))`
+   - `sig = pad8(r) + pad8(l)` (mỗi số FNV-1a 32-bit in hex, đệm đủ 8 ký tự).
+   - Header bắt buộc có `Content-Type: application/json; charset=utf-8`, `User-Agent` Chrome desktop,
+     `Accept-Language`, `X-Reader-Client: web-reader-1`, `Origin`, `Referer`.
+   - Đáp án: `data.token` (định dạng `v1.<ts>.<exp>.<...>.<...>`), `data.expires_in` mặc định **1200 giây**.
+     Source cache `rtk`/`rtx` trong `source.getVariable()` (JSON) và coi như hết hạn sớm trước `60` giây.
+2. **Lấy chương:** `GET /api/v1/chapters/<so>` kèm `X-Reader-Token: <token>`, `X-Reader-Shield: 1`,
+   `X-Reader-Client: web-reader-1`, UA trình duyệt + `Referer`. Kết quả có `data.chapter` và thường có
+   `data.content_encoded` + `data.content_nonce`.
+3. **Giải mã nội dung:** Base64 decode `content_encoded` → RC4 với khoá UTF-8
+   `"nb-rs-v1:" + content_nonce + ":" + token`. RC4 dùng KSA chuẩn 256 bước, **bỏ 256 vòng PRGA đầu tiên**
+   (warm-up) rồi mới XOR/decrypt, cuối cùng decode UTF-8 thành chuỗi.
+4. **Fallback trong rule:** nếu `result` từ `ruleContent` không có `data`, rule tự lấy URL chương từ
+   `chapter.url`/`baseUrl`, xin ticket rồi gọi lại bằng `ASW_http(...)` với đúng bộ header reader, parse và giải mã.
+   Source cũng có `ASW_J(x)` bọc mọi chuỗi truyền vào Java để tránh lỗi `ConsString`.
+
+Các hàm jsLib liên quan: `ASW_ticket`, `ASW_rtk_sig`, `ASW_fnv`, `ASW_imul`, `ASW_b64`, `ASW_rc4`,
+`ASW_utf8`, `ASW_ustr`, `ASW_dec`, `ASW_http`, `ASW_J`. Khi sửa source phải sinh lại aggregate bằng
+`python3 scripts/catalog.py build` rồi `validate`; thử hai target Content/Info qua cầu nối WebSocket
+`bookSourceDebug` (key `--<URL>`/URL) sau khi `saveBookSource`.
+
 ## Aggregate
 
 `sources.json` ở root là **array** các object source active, build từ `legado/books/*.json`:

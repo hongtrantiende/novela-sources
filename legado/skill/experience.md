@@ -2164,3 +2164,32 @@ tên nhân vật + cảnh giới** khi đã có phiên.
 - **Kiểm chứng:** `catalog.py build` + `validate` ra 42 nguồn sách, 0 lỗi; `web_updated.mjs` ra 42 mục;
   `grep` chuỗi rule thật trong file nguồn và `sources.json` ra 0.
 - **Chắt sang đâu:** `references/12-source-encryption.md` (định dạng, allowlist, lệnh, lưu ý APK/lịch sử git).
+
+## 50. Đọc chương bằng reader ticket + giải mã RC4, và ba bẫy Rhino/Java khi gọi HTTP (case `alicesw-com`, 18-12-2026)
+
+- **Triệu chứng:** `/api/v1/chapters/<so>` trả `403` JSON `READER_TICKET_REQUIRED`; gọi không có User-Agent
+  trình duyệt có thể bị `BOOK_SOURCE_BLOCKED`. Ban đầu rule đọc chương lấy `result` rỗng, sau khi chèn ticket
+  vẫn lỗi khi gọi Java từ Rhino.
+- **Số đo:** ticket `POST /api/v1/reader/ticket` nhận `{ts, nonce, sig}`; `ts` là giây, `nonce` 16 hex,
+  `r=fnv1a("nb-rtk-v1:web-reader-1:"+ts+":"+nonce)`, `l=fnv1a("nb-rtk-v1#:"+nonce+":"+ts+":web-reader-1:"+
+  r.toString(16))`, `sig=pad8(r)+pad8(l)`. Response `data.token` sống 1200 giây. GET chương kèm header
+  `X-Reader-Token`, `X-Reader-Shield: 1`, `X-Reader-Client: web-reader-1` trả `data.content_encoded` +
+  `data.content_nonce`; giải: base64 -> RC4 key `nb-rs-v1:<nonce>:<token>` -> **bỏ 256 vòng PRGA** -> UTF-8.
+- **Nguyên nhân thật:** engine Rhino của fork không có `java.util.UUID` (`TypeError: Cannot read property
+  "UUID" from undefined`) nên fallback nonce; chuỗi nối JS là `ConsString`, truyền vào `java.post`/
+  Jsoup `.header`/`.requestBody` ném `ClassCastException: org.mozilla.javascript.ConsString cannot be cast to
+  java.lang.String`; `java.post` trả Response Jsoup chứ không phải body string.
+- **Cách sửa:** thêm `ASW_J(x)` = `new Packages.java.lang.String(String(x))`, `ASW_http(...)` dùng
+  `Packages.org.jsoup.Jsoup.connect(ASW_J(url))` + `.method(POST/GET)` + `.ignoreContentType(true)` +
+  `.ignoreHttpErrors(true)` + `.timeout(15000)` + `.userAgent(...)` + `.header(ASW_J(k), ASW_J(v))` +
+  `.requestBody(ASW_J(body))`, trả `String(res.body())`; `ASW_ticket(sv)` cache `rtk`/`rtx` trong
+  `source.getVariable()`; `header` của source gắn ticket; `ruleContent` giải mã và có fallback từ `chapter.url`/
+  `baseUrl`; jsLib có `ASW_b64`, `ASW_utf8`, `ASW_rc4` (256 vòng warm-up), `ASW_ustr`, `ASW_dec`, `ASW_imul`,
+  `ASW_fnv`, `ASW_rtk_sig`.
+- **Kiểm chứng:** nguồn tạm `ZZ Alice Test` chạy trong engine thật qua WS `bookSourceDebug` giải đúng nội dung
+  chương tiếng Trung; đã xoá nguồn tạm, `getBookSources` còn 3 nguồn gốc; `saveBookSource` 200;
+  `catalog.py build` + `validate` OK 55 nguồn. Raw GitHub/pages có cache nên đợi refresh sau khi push.
+- **Chắt sang đâu:** `docs/legado/books.md` mục "Đọc chương mã hoá bằng reader ticket"; `docs/project/lessons.md`
+  mục "Rhino/Java trong rule Legado". Lưu ý khi debug: WS `bookSourceDebug` nhận `{tag, key}`, nếu bridge bật
+  Basic auth thì client WS phải gửi header Authorization; `deleteBookSources` nhận mảng object source, không nhận
+  URL string.

@@ -58,6 +58,21 @@ Tài liệu này là bản gọn, đã kiểm chứng. Log gốc nằm ở `memo
   `header` là **string**) và `truyenqq` (feed chapter mới, ảnh `img.lazy`): nằm ở backup
   `backup/pre-cleanup-20261205`, không còn trong repo.
 
+## Rhino/Java trong rule Legado
+
+- Chuỗi nối trong Rhino là `ConsString`: truyền thẳng vào `java.post`, `Jsoup.connect(...).header(...)` hoặc
+  `.requestBody(...)` có thể ném `ClassCastException: org.mozilla.javascript.ConsString cannot be cast to
+  java.lang.String`. Bọc bằng `new Packages.java.lang.String(String(x))` trước khi đưa vào Java.
+- `java.util.UUID` không có trong Rhino của app (`TypeError: Cannot read property "UUID" from undefined`); dùng
+  fallback `Math.random()` khi cần nonce.
+- `java.post(...)` và `java.get(url, headers)` trả **Response object của Jsoup**, không phải body string; lấy
+  `String(res.body())`, kiểm tra trạng thái bằng `res.statusCode()`/`ignoreHttpErrors(true)`.
+- `java.ajax(url)`/`java.get(url)` một tham số trả chuỗi (và bản một tham số không phải HTTP thật); không có
+  `java.clearCookie`, `java.refreshExplore`.
+- `Math.imul` không chắc có trong Rhino; tự viết `imul` 32-bit cho FNV-1a.
+- Nguồn `alicesw-com` đọc chương qua reader ticket + RC4 warm-up 256 vòng; chi tiết endpoint/chữ ký/giải mã nằm ở
+  `docs/legado/books.md` mục "Đọc chương mã hoá bằng reader ticket" và `legado/skill/experience.md` §50.
+
 ## Vận hành repo
 
 - `sources.json` ở root là array book source, `legado/rss/sources.json` là array RSS source; không sửa tay.
