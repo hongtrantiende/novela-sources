@@ -1,7 +1,10 @@
 import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 
-const V2 = JSON.parse(fs.readFileSync('legado/books/sang-tac-viet.V1-device-backup.json','utf8')).ruleContent.content;
-const V3 = JSON.parse(fs.readFileSync('legado/books/sang-tac-viet.V3-device-backup.json','utf8')).ruleContent.content;
+const V2 = JSON.parse(fs.readFileSync(path.join(ROOT, 'legado/books/sang-tac-viet.V1-device-backup.json'),'utf8')).ruleContent.content;
+const V3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'legado/books/sang-tac-viet.V3-device-backup.json'),'utf8')).ruleContent.content;
 const L = s => s.split(/\r?\n/);
 const lv = L(V2), l3 = L(V3);
 

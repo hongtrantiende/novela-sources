@@ -175,6 +175,21 @@ def cmd_encrypt(args):
     return subprocess.call([sys.executable, str(script), *args.rest])
 
 
+def cmd_test(args):
+    script = ROOT / "tools" / "devtools" / "bridge_debug.py"
+    return subprocess.call([sys.executable, str(script), *args.rest])
+
+
+def cmd_test_rss(args):
+    script = ROOT / "tools" / "devtools" / "rss_debug.py"
+    return subprocess.call([sys.executable, str(script), *args.rest])
+
+
+def cmd_harness(args):
+    script = ROOT / "tools" / "devtools" / "harness_rule.py"
+    return subprocess.call([sys.executable, str(script), *args.rest])
+
+
 def build_parser():
     parser = argparse.ArgumentParser(
         prog="novela.py",
@@ -211,6 +226,18 @@ def build_parser():
     p_encrypt = sub.add_parser("encrypt", help="Chuyen tiep lenh sang tools/encrypt_source.py")
     p_encrypt.add_argument("rest", nargs=argparse.REMAINDER)
     p_encrypt.set_defaults(func=cmd_encrypt)
+
+    p_test = sub.add_parser("test", help="Chuyen tiep lenh sang tools/devtools/bridge_debug.py")
+    p_test.add_argument("rest", nargs=argparse.REMAINDER)
+    p_test.set_defaults(func=cmd_test)
+
+    p_test_rss = sub.add_parser("test-rss", help="Chuyen tiep lenh sang tools/devtools/rss_debug.py")
+    p_test_rss.add_argument("rest", nargs=argparse.REMAINDER)
+    p_test_rss.set_defaults(func=cmd_test_rss)
+
+    p_harness = sub.add_parser("harness", help="Chuyen tiep lenh sang tools/devtools/harness_rule.py")
+    p_harness.add_argument("rest", nargs=argparse.REMAINDER)
+    p_harness.set_defaults(func=cmd_harness)
 
     return parser
 

@@ -95,7 +95,7 @@ Quy trình một lượt làm nguồn (rút gọn):
 
 1. Đọc `.agents/skills/legado-source-kit/SKILL.md` (hub, ba luật sắt, vòng 5 mốc).
 2. Lưu HTML thật, điền `templates/expectation-table.md` trước khi viết selector.
-3. Viết rule (tra `references/` và `templates/snippets/`), đo offline bằng `templates/harness_rule.py`.
+3. Viết rule (tra `references/` và `templates/snippets/`), đo offline bằng `tools/devtools/harness_rule.py`.
 4. Test trên máy thật bằng `tools/devtools/bridge_debug.py` đủ 5 key: `URL`, `Nhan::URL`, `++URL`, `=URL`,
    từ khoá tìm kiếm.
 5. `python3 tools/cli/novela.py build` rồi `validate`; ghi bài học mới vào `experience.md`.
@@ -110,7 +110,7 @@ python3 tools/cli/novela.py verify      # validate + kiem aggregate khong lech f
 node tools/web/updated.mjs web/updated.json   # cap nhat moc sua doi cho trang web
 
 # test nguon tren may that qua cau noi
-python3 tools/devtools/bridge_debug.py --url <bridge> --user qoder --pass "$(cat /root/.novela_pass)" \
+python3 tools/cli/novela.py test --url <bridge> --user qoder --pass "$(cat /root/.novela_pass)" \
     --src legado/books/<slug>.json <key...>
 ```
 
@@ -165,6 +165,7 @@ Khi yêu cầu làm nguồn mới cho một trang, chỉ cần đưa URL thật 
 - [.agents/AGENTS.md](.agents/AGENTS.md) — quy ước repo và thứ tự đọc cho agent
 - [.agents/skills/legado-source-kit/SKILL.md](.agents/skills/legado-source-kit/SKILL.md) — skill chính
 - [templates/README.md](templates/README.md) — khuôn mẫu theo loại nguồn và lệnh scaffold
+- [tools/README.md](tools/README.md) — danh mục CLI, devtools, web, encrypt, legacy
 - [docs/README.md](docs/README.md) — mục lục tài liệu dự án
 - [docs/project/architecture.md](docs/project/architecture.md) — kiến trúc và data flow
 - [docs/legado/books.md](docs/legado/books.md) — book source, bẫy từng nguồn, lỗi thường gặp

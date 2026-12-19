@@ -17,7 +17,6 @@ templates/
     js-toc-nextpage.js      khuon ruleToc.nextTocUrl phan trang tieu de so
     js-toc-shuffled.js      khuon ruleToc.chapterList bang ma hoa/xao tron
   expectation-table.md      bang ky vong (buoc RED) dien truoc khi viet rule
-  harness_rule.py           harness offline mo phong AnalyzeRule tren HTML that
 ```
 
 ## Tao nguon tu template
@@ -33,5 +32,6 @@ python3 tools/cli/novela.py create --type video --source "https://domain.com" --
 `legado/rss/<slug>.json`), va tu choi neu URL da co trong nguon khac.
 
 Template chi la khung truong JSON hop le; rule van phai do tu HTML that theo
-quy trinh trong `.agents/skills/legado-source-kit/SKILL.md`. Voi tab kham pha
-va phan trang, xem `snippets/` va `references/05-explore-search.md`.
+quy trinh trong `.agents/skills/legado-source-kit/SKILL.md`. Harness do offline nam o
+`tools/devtools/harness_rule.py`; voi tab kham pha va phan trang xem `snippets/` va
+`references/05-explore-search.md`.

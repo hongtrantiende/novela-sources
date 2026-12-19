@@ -7,7 +7,7 @@ Cau noi:  May(Termux: app + Caddy :18080 + cloudflared)  <->  tunnel https
 
 Dung:
     python3 bridge_debug.py --url https://xxxx.trycloudflare.com --pass PASS \
-        --src .qoder/sources/sto9.json [--save] KEY [KEY ...]
+        --src legado/books/sto9.json [--save] KEY [KEY ...]
 
 KEY chinh la truong "key" cua Debug WS (sach cuu skill / docs/dev):
     URL tuyet doi bat dau bang http  -> Info (+Tu dong Toc +Content)
@@ -77,15 +77,17 @@ class Bridge:
                 print("Tunnel chet -> mo lai `bash ~/novela-up` va lay URL moi.")
             return code, str(exc)
 
-    def debug(self, tag: str, key: str, seconds: int = 90, log=None):
-        """Gui {"tag": tag, "key": key} va in tung event cho toi khi Error/Completed."""
+    def debug(self, tag: str, key: str | None = None, seconds: int = 90, log=None):
+        """Gui {"tag": tag, "key": key} (RSS: chi tag) va in tung event cho toi khi Error/Completed."""
+        label = "tag=%s" % tag if key is None else "key=%s" % key
         if log:
-            log.write("\n===== %s key=%s\n" % (time.strftime("%H:%M:%S"), key))
-        print("\n===== key = %s" % key)
+            log.write("\n===== %s %s\n" % (time.strftime("%H:%M:%S"), label))
+        print("\n===== %s" % label)
+        payload = {"tag": tag} if key is None else {"tag": tag, "key": key}
         try:
             with connect(self.ws, additional_headers={"Authorization": self.auth},
                          open_timeout=40, max_size=16 * 1024 * 1024) as sock:
-                sock.send(json.dumps({"tag": tag, "key": key}, ensure_ascii=False))
+                sock.send(json.dumps(payload, ensure_ascii=False))
                 deadline = time.time() + seconds
                 while time.time() < deadline:
                     try:

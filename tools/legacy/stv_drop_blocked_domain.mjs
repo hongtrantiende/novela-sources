@@ -1,8 +1,11 @@
 import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const IP = '28.126.238.30:1122';
 const KEEP = 'http://14.225.254.182';
 const OLD = 'https://sangtacviet.com';
-const src = JSON.parse(fs.readFileSync('/root/Extransion-TTC/legado/books/sang-tac-viet.json', 'utf8'));
+const src = JSON.parse(fs.readFileSync(path.join(ROOT, 'legado/books/sang-tac-viet.json'), 'utf8'));
 
 const touched = [];
 function strip(o, path) {
@@ -59,9 +62,8 @@ console.log('POST /saveBookSource ->', r.status, (await r.text()).slice(0, 50));
 const now = (await (await fetch('http://' + IP + '/getBookSources')).json()).data.find(x => x.bookSourceUrl === OLD);
 console.log('trên máy:', now.bookSourceName, '| content len', now.ruleContent.content.length, '| khớp bản gửi:', now.ruleContent.content === c);
 console.log('còn miền cũ trong các field gọi server:', ['searchUrl', 'exploreUrl', 'header'].map(k => k + '=' + (now[k].includes(OLD) ? 'CÒN' : 'sạch')).join(', '));
-fs.writeFileSync('/root/Extransion-TTC/legado/books/sang-tac-viet.json', JSON.stringify(now, null, 2) + '\n');
-fs.writeFileSync('/root/Extransion-TTC/skill-tao-nguon-legado/sources/sang-tac-viet.json', JSON.stringify(now, null, 2) + '\n');
-const agg = JSON.parse(fs.readFileSync('/root/Extransion-TTC/sources.json', 'utf8'));
+fs.writeFileSync(path.join(ROOT, 'legado/books/sang-tac-viet.json'), JSON.stringify(now, null, 2) + '\n');
+const agg = JSON.parse(fs.readFileSync(path.join(ROOT, 'sources.json'), 'utf8'));
 agg[agg.findIndex(x => x.bookSourceUrl === OLD)] = now;
-fs.writeFileSync('/root/Extransion-TTC/sources.json', JSON.stringify(agg, null, 4) + '\n');
+fs.writeFileSync(path.join(ROOT, 'sources.json'), JSON.stringify(agg, null, 4) + '\n');
 console.log('đã cập nhật repo + sources.json');

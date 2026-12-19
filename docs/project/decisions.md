@@ -213,7 +213,7 @@ hoặc từ file mở cục bộ đều chạy.
 `.qoder/skills/legado-source-kit/SKILL.md` làm con trỏ mỏng (bỏ ignore cả `.qoder/`, chỉ ignore
 `.qoder/settings.local.json`). Tách `templates/` ra root theo loại nguồn: `book/{text,audio,comic,video}.json`
 (bookSourceType 0/1/2/4), `rss/default.json`, `snippets/` (4 khuôn `@js:`/exploreUrl cũ), cùng
-`expectation-table.md` và `harness_rule.py`. Gom tool vào `tools/`: `cli/novela.py` (create/build/validate/verify/
+`expectation-table.md` (harness đặt ở `tools/devtools/`). Gom tool vào `tools/`: `cli/novela.py` (create/build/validate/verify/
 web/encrypt), `cli/catalog.py` (logic dựng + kiểm), `devtools/` (3 script cầu nối), `web/updated.mjs`,
 `legacy/` (4 script `stv_*.mjs`), giữ `tools/encrypt_source.py`. `scripts/catalog.py` và `scripts/web_updated.mjs`
 còn lại chỉ là wrapper tương thích; workflow web dùng đường dẫn mới.

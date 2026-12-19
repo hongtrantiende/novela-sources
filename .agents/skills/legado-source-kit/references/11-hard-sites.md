@@ -60,7 +60,7 @@ máy thu thập"; gặp đúng lớp này thì **đổi nguồn**, kho 23 file t
 
 1. Ghi nguyên văn status + header + số byte body (đo, không nhớ mò).
 2. Khớp vào bảng §B để gọi đúng tên lớp — dùng mã lỗi ở `references/07`.
-3. `curl` **≥ 8** trang, đếm kết quả từng trang bằng Python (bs4), chạy `../../../../templates/harness_rule.py`.
+3. `curl` **≥ 8** trang, đếm kết quả từng trang bằng Python (bs4), chạy `../../../../tools/devtools/harness_rule.py`.
 4. Tìm endpoint chính thức (§C1) — thường nhanh hơn mọi mẹo.
 5. Nếu **máy người dùng cũng bị chặn**: báo rõ, đừng đổ cho rule.
 6. Nếu chặn là CAPTCHA/VIP: dừng theo §D, ghi `experience.md`, chọn nguồn khác.
