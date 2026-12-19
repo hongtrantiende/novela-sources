@@ -24,7 +24,7 @@ PY
   comment của `gen_fxw.py`, và hai chỗ trong docs (`AES` + một động từ giải mã, `thu gian` + `lu vao tu`). Cach xu ly:
   thay bằng mô tả ASCII/tieng Viet roi quat lai, khong dung cach xoa ca dong.
 
-- **Muốn giữ chữ Hán trong rule thì escape ở tầng JS, không escape ở tầng JSON.** `scripts/catalog.py` dump
+- **Muốn giữ chữ Hán trong rule thì escape ở tầng JS, không escape ở tầng JSON.** `tools/cli/catalog.py` dump
   `sources.json` với `ensure_ascii=False`, nên một giá trị lưu `\u672c` trong file nguồn vẫn hiện ra chữ Hán thật
   trong aggregate và bị cổng ký tự tính là dòng thêm của ta. Viết escape Unicode **ngay trong regex/chuỗi JS** của
   khối `<js>`: trong file JSON là hai dấu chéo ngược trước chữ `u`, giải mã xong còn một, QuickJS tự dịch ra chữ

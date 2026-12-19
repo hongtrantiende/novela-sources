@@ -1,7 +1,10 @@
 import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const dev = JSON.parse(fs.readFileSync('/tmp/dev2.json', 'utf8')).data.find(d => d.bookSourceUrl === 'https://sangtacviet.com'); // V2 hiện trên máy
-const v3 = JSON.parse(fs.readFileSync('/root/Extransion-TTC/legado/books/sang-tac-viet.V3-device-backup.json', 'utf8'));
-const repo = JSON.parse(fs.readFileSync('/root/Extransion-TTC/legado/books/sang-tac-viet.json', 'utf8'));
+const v3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'legado/books/sang-tac-viet.V3-device-backup.json'), 'utf8'));
+const repo = JSON.parse(fs.readFileSync(path.join(ROOT, 'legado/books/sang-tac-viet.json'), 'utf8'));
 
 function walk(a, b, path, out) {
   const keys = [...new Set([...Object.keys(a || {}), ...Object.keys(b || {})])].sort();

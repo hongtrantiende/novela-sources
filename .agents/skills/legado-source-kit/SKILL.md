@@ -8,7 +8,7 @@ description: Bộ quy trình TRỌN GÓI tạo - sửa - test nguồn truyện c
 Folder này là **bản tổng hợp**, gồm cả **nhật ký kinh nghiệm** (`experience.md`, nhận §1–§18 khi chuyển từ
 `creation/` sang đây, nay đã tới **§38**) — nghĩa là folder này vừa là quy trình, vừa là **nơi ghi kiến thức mới**.
 Những chỗ sâu vẫn giữ nguyên và được dẫn chiếu: `creation/` (viết rule + nguồn mẫu),
-`devtools/` (công cụ kết nối máy), `docs/dev/source-knowledge.md` + `docs/dev/operating-knowledge.md`
+`devtools/` (quy trình kết nối máy; script ở `tools/devtools/`), `docs/dev/source-knowledge.md` + `docs/dev/operating-knowledge.md`
 (số liệu từng case).
 
 ## 0. Ba luật sắt
@@ -77,7 +77,8 @@ Mỗi mã phải kèm **tên trường rule** (`ruleToc.chapterList`) và **biê
 | Xem skill của dự án khác đáng lấy gì | [references/10-external-skills.md](references/10-external-skills.md) |
 | Cần mã hoá nội dung nguồn (NVS1) trước khi đưa lên repo công khai | [references/12-source-encryption.md](references/12-source-encryption.md) |
 | **Có bài học mới sau một lượt làm nguồn** | **ghi vào [experience.md](experience.md)** — khuôn ở §0 của file đó |
-| Cần khuôn `@js:` mục lục xáo trộn / giải AES / tab khám phá | [templates/](templates/) |
+| Cần khuôn `@js:` mục lục xáo trộn / giải AES / tab khám phá | [templates/](../../../templates/) |
+| Tạo file nguồn mới từ template, build/validate/verify | `python3 tools/cli/novela.py --help`; [templates/README.md](../../../templates/README.md) |
 
 ## 5. Quy trình một lượt làm nguồn (rút gọn còn 8 bước)
 
@@ -86,7 +87,7 @@ Mỗi mã phải kèm **tên trường rule** (`ruleToc.chapterList`) và **biê
 3. Ghi bảng kỳ vọng (mỗi mốc 3–6 dòng).
 4. Viết rule theo khuôn ở [references/02](references/02-rule-syntax.md), dùng templates nếu site khó.
 5. Đo offline: bs4 harness mô phỏng `splitRule` + `getResultLast` + `makeUpRule` (xem `01`), Node shim cho `@js:`.
-6. Qua máy: `bridge_debug.py --src ... [--save]` chạy đủ **5** key, log ra file, đọc bằng số.
+6. Qua máy: `python3 tools/devtools/bridge_debug.py --src ... [--save]` chạy đủ **5** key, log ra file, đọc bằng số.
 7. Ghi bài học mới vào [experience.md](experience.md) theo khuôn §0 của file đó, rồi cập nhật
    `docs/dev/source-knowledge.md` + `operating-knowledge.md` + `.qoder/sources/README.md` —
    **mọi khẳng định phải kèm số đo**.

@@ -27,10 +27,10 @@ Tool: **`docs/dev/tools/novela-up`** (copy vào Termux, `pkg install -y caddy cl
    - Pass đổi → script `caddy reload` tại chỗ, khỏi force-kill.
    - **Tunnel chết thì cloudflared đổi tên URL khác** → phải xin lại `url`, pass thường giữ nguyên.
 2. Trên sandbox: lưu pass vào `/root/.novela_pass`, rồi dùng helper
-   **[scripts/bridge_debug.py](scripts/bridge_debug.py)**:
+   **[bridge_debug.py](../../../../tools/devtools/bridge_debug.py)**:
    ```bash
-   BRIDGE_URL=https://<ten>.trycloudflare.com python3 .qoder/skills/legado-source-devtools/scripts/bridge_debug.py \
-       --src .qoder/sources/<nguon>.json --save  "search:<tukhoa>"  "Nhan::https://…/url-kham-pha"  \
+   BRIDGE_URL=https://<ten>.trycloudflare.com python3 tools/devtools/bridge_debug.py \
+       --src legado/books/<nguon>.json --save  "search:<tukhoa>"  "Nhan::https://…/url-kham-pha"  \
        "https://…/book/123.html"  "=https://…/txt/123/456.html"
    ```
    `--save` = `POST /saveBookSource` (quyền GHI — báo user trước). `=URL` là viết tắt của `--URL` (Content)
@@ -62,7 +62,7 @@ Tool: **`docs/dev/tools/novela-up`** (copy vào Termux, `pkg install -y caddy cl
 ## Cài / đẩy nguồn (push)
 - `POST /saveBookSource` — body = **MỘT** BookSource JSON (upsert theo `bookSourceUrl`). `POST /saveBookSources` — mảng.
 - `GET /getBookSource?url=<bookSourceUrl>` — đọc 1 nguồn. `GET /getBookSources` — danh sách.
-- **Vòng tròn sửa an toàn (giữ nguyên các rule khác):** get → đổi vài field → save. Mẫu Node: **[scripts/source_roundtrip.mjs](scripts/source_roundtrip.mjs)**.
+- **Vòng tròn sửa an toàn (giữ nguyên các rule khác):** get → đổi vài field → save. Mẫu Node: **[source_roundtrip.mjs](../../../../tools/devtools/source_roundtrip.mjs)**.
 - **Bắt buộc dùng Node (không PowerShell 5.1) khi nguồn có nhãn tiếng Việt:** PowerShell `ConvertTo-Json` + `GetBytes` gây **mã hoá kép** (`Mới`→`MÃ¡Â»Âi`). Node `fetch` + `JSON.stringify` giữ UTF-8 đúng.
 - **Ép kiểu khi build object:** nguồn lấy về là PSCustomObject; khi sửa bằng PS phải chuyển `PSObject.Properties` sang hashtable rồi `ConvertTo-Json -Depth 30`. Nhưng tốt nhất là làm trong Node.
 
@@ -85,7 +85,7 @@ Tool: **`docs/dev/tools/novela-up`** (copy vào Termux, `pkg install -y caddy cl
   - Thiếu nguồn trong DB → WS trả `source_not_found` rồi đóng.
 - **RSS WebSocket** `ws://<IP>:1123/rssSourceDebug`, gửi `{"tag":"<rssSourceUrl>","key":"<...>"}` (`key` tuỳ chọn, thiếu thì dùng mặc định của nguồn): key là từ khoá → **Search**; `Phân loại::<URL>` → **Sort**; URL thô hoặc `@js:` → **Content**. Thiếu nguồn → `source_not_found`.
 - **Web trang SourceDebug** (mở `http://<IP>:<cổng>/`): chọn loại nguồn (sách/RSS), nguồn, target, key; log tiếng Việt theo giai đoạn, lọc log; đổi `bookSourceUrl` sẽ hỏi xác nhận rồi lưu mới/xoá nguồn cũ. Nguồn sách còn có tab **Kiểm tra nguồn** gọi `GET /getSourceHealthSources` và `POST /checkSourceHealth` (`{id,keyword}`; id = md5(URL) cắt 24 hex thấp; tối đa 5 nguồn chạy tuần tự, ≤200 ký tự, chỉ đọc, tổng 55s; kết quả bước search/detail/catalog/content + trạng thái ok/slow/failed; lỗi invalidInput/busy/unavailable).
-- Helper: **[scripts/ws_debug.ps1](scripts/ws_debug.ps1)** — `powershell -File ws_debug.ps1 -key '<...>'`, log ra `_wslog.txt` (UTF-8) rồi **đọc bằng Read tool** (console Windows hiện `???`/mojibake).
+- Helper: **[ws_debug.ps1](../../../../tools/devtools/ws_debug.ps1)** — `powershell -File ws_debug.ps1 -key '<...>'`, log ra `_wslog.txt` (UTF-8) rồi **đọc bằng Read tool** (console Windows hiện `???`/mojibake).
 - **Debug in-app:** nút **Gỡ lỗi nguồn** trong màn Sửa nguồn, chọn target + nhập URL/từ khoá.
 - **PC bị chặn tần suất** (~15 request) → ưu tiên test bằng debug trên máy (IP/UA thật).
 - Checklist: Info ra `name/author/coverUrl/tocUrl` đủ → Toc ra chương → Content ra chữ → Search/Explore ra danh sách → cuộn phân trang.

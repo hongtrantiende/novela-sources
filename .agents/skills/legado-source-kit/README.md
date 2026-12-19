@@ -1,4 +1,9 @@
-# Skill tạo nguồn Legado (một thư mục duy nhất)
+# Skill tạo nguồn Legado
+
+> **Vị trí hiện tại (19-12-2026):** skill chuẩn nằm ở `.agents/skills/legado-source-kit/`;
+> `.qoder/skills/legado-source-kit/SKILL.md` chỉ là con trỏ. Khuôn mẫu scaffold và đoạn `@js:` ở
+> `templates/` gốc repo, script cầu nối máy thật ở `tools/devtools/`, CLI ở `tools/cli/novela.py`.
+> Phần lịch sử bên dưới kể giai đoạn skill nằm trong `legado/skill/`.
 
 Ngày **05-12-2026** ba skill được gộp về **một** folder `legado/skill/` (trước đây nằm rải ở
 `.agents/skills/legado-source-kit/`, `legado-source-creation/`, `legado-source-devtools/`). Nội dung chép từ repo
@@ -65,12 +70,12 @@ dòng, đó là lệch **có chủ đích**.
 5. Làm xong một nguồn → **ghi bài học mới** vào `experience.md` theo khuôn §0 (mục kế tiếp là **§37**),
    rồi chắt phần tái sử dụng sang `references/` tương ứng.
 
-## Vì sao không còn ở `.agents/skills/`
+## Vị trí hiện tại (từ 19-12-2026)
 
-`.qoder/` bị `.gitignore` của repo này chặn nên skill không thể nằm chỗ gốc của nó; khi gộp thành một folder
-thuộc lane Legado, skill nằm cạnh chính dữ liệu nó mô tả (`legado/books/`, `legado/rss/`) và repo chỉ còn đúng
-hai lane dữ liệu là nguồn sách và nguồn RSS. Đầu vào cho agent vẫn là `.agents/AGENTS.md` — file đó giờ trỏ thẳng
-tới `legado/skill/SKILL.md`.
+Skill quay lại layout chuẩn kiểu Ext-Vbook: bản gốc ở `.agents/skills/legado-source-kit/`, con trỏ Qoder ở
+`.qoder/skills/legado-source-kit/SKILL.md`. `.gitignore` chỉ còn chặn `.qoder/settings.local.json` nên con trỏ
+được track. Dữ liệu nguồn vẫn ở `legado/books/` và `legado/rss/` để không phá entrypoint, `sources.json` ở root.
+Đầu vào cho agent vẫn là `.agents/AGENTS.md` — file đó trỏ tới `.agents/skills/legado-source-kit/SKILL.md`.
 
 ## Lưu ý về đường dẫn chéo
 
@@ -83,9 +88,9 @@ Bảng đối chiếu khi gặp đường dẫn gốc trong chữ:
 
 | Đường dẫn trong `novela-md3` | Chỗ tương ứng ở repo này |
 |---|---|
-| `.qoder/skills/legado-source-kit/` | `legado/skill/` (hub, `experience.md`, `references/`, `templates/`) |
-| `.qoder/skills/legado-source-creation/` | `legado/skill/creation/` |
-| `.qoder/skills/legado-source-devtools/` | `legado/skill/devtools/` |
+| `.qoder/skills/legado-source-kit/` | `.agents/skills/legado-source-kit/` (hub, `experience.md`, `references/`) + `templates/` ở root |
+| `.qoder/skills/legado-source-creation/` | `.agents/skills/legado-source-kit/creation/` |
+| `.qoder/skills/legado-source-devtools/` | `.agents/skills/legado-source-kit/devtools/` + script ở `tools/devtools/` |
 | `.qoder/sources/*.json` (book source) | `legado/books/` — **31** JSON / 581 701 B |
 | `.qoder/sources/*rss*.json`, `sources.json` | `legado/rss/` — **2** JSON + aggregate (4 file / 40 282 B) |
 | `.qoder/sources/fixtures/<nguon>/` | `legado/fixtures/<nguon>/` — **4** file / 7 830 B |

@@ -3,7 +3,7 @@ node_modules/
 *.log
 
 # editor / tooling local state
-.qoder/
+.qoder/settings.local.json
 
 # legado source backups / variants
 legado/books/*.orig.json

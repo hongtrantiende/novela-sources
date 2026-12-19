@@ -101,6 +101,8 @@ def value(root, rule):
 
 
 def main():
+    if len(sys.argv) < 4 or sys.argv[1] in ('-h', '--help'):
+        sys.exit('Dung: harness_rule.py <source.json> <ruleBlock> <html-glob> [field...]')
     src, block, pat = sys.argv[1], sys.argv[2], sys.argv[3]
     keys = sys.argv[4:]
     try:

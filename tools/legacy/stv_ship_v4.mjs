@@ -1,6 +1,9 @@
 import fs from 'fs';
+import path from 'path';
+import { fileURLToPath } from 'url';
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const IP = '28.126.238.30:1122';
-const base = JSON.parse(fs.readFileSync('/root/Extransion-TTC/legado/books/sang-tac-viet.V3-device-backup.json', 'utf8'));
+const base = JSON.parse(fs.readFileSync(path.join(ROOT, 'legado/books/sang-tac-viet.V3-device-backup.json'), 'utf8'));
 const merged = fs.readFileSync('/tmp/stv_merged_rule.js', 'utf8');
 
 const final = JSON.parse(JSON.stringify(base));
@@ -31,7 +34,6 @@ for (const k of ['variable', 'variableComment', 'loginUi', 'header', 'searchUrl'
   const a = JSON.stringify(cur[k]), b = JSON.stringify(now[k]);
   if (a !== b) console.log('  KHAC sau push @' + k + ': truoc=' + String(a).slice(0, 70) + ' sau=' + String(b).slice(0, 70));
 }
-fs.writeFileSync('/root/Extransion-TTC/legado/books/sang-tac-viet.json', JSON.stringify(final, null, 2) + '\n');
-fs.writeFileSync('/root/Extransion-TTC/skill-tao-nguon-legado/sources/sang-tac-viet.json', JSON.stringify(final, null, 2) + '\n');
-console.log('\nda ghi repo: legado/books/sang-tac-viet.json + skill-tao-nguon-legado/sources/sang-tac-viet.json');
+fs.writeFileSync(path.join(ROOT, 'legado/books/sang-tac-viet.json'), JSON.stringify(final, null, 2) + '\n');
+console.log('\nda ghi repo: legado/books/sang-tac-viet.json');
 console.log('tong so nguon tren may:', after.length);

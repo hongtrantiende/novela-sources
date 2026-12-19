@@ -48,8 +48,8 @@ NVS1_KEY_HEX=... python3 tools/encrypt_source.py source.nvs --decrypt -o source.
 Sau khi sửa file nguồn:
 
 ```bash
-python3 scripts/catalog.py build && python3 scripts/catalog.py validate
-node scripts/web_updated.mjs web/updated.json
+python3 tools/cli/novela.py build && python3 tools/cli/novela.py validate
+node tools/web/updated.mjs web/updated.json
 ```
 
 `sources.json` gộp chung các file `.json` (kể cả file đã mã hoá từng trường) nên vẫn đủ nguồn và

@@ -112,7 +112,7 @@ Vài web (vd Sáng Tác Việt) lấy nội dung bằng cách **chạy một đo
 bảng mã lỗi gắn với từng trường rule (`07-error-codes.md`), trần của rule engine kèm số dòng code Kotlin
 (`01-engine-limits.md`), bảy lớp chống thu thập (`04-anti-scraping.md`), cầu nối + cách đối chiếu DB với file
 (`06-device-bridge.md`), ràng buộc ASCII/nhánh (`08-repo-rules.md`), kho 22 file nguồn (`09-source-inventory.md`),
-và khuôn `@js:` đã đo thật (`templates/`). Bốn file dưới đây vẫn là nguồn sâu cho từng case.
+và khuôn `@js:` đã đo thật (`../../../../templates/`). Bốn file dưới đây vẫn là nguồn sâu cho từng case.
 
 ## Tài liệu tham khảo
 - **Kinh nghiệm thực chiến + case study STV/ext→Legado** (vòng lặp test–sửa, cài/test qua dịch vụ web, các cú pháp hay vấp, nguồn kẹt JS obfuscate, checklist nguồn khó): **[experience.md](../experience.md)**

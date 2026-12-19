@@ -1,6 +1,6 @@
 # Tài liệu dự án
 
-Đây là nguồn kiến thức chuẩn của Extransion-TTC. `memory/` chỉ còn là log lịch sử; khi tài liệu và memory lệch nhau, tài liệu trong `docs/` thắng.
+Đây là nguồn kiến thức chuẩn của novela-sources. `memory/` chỉ còn là log lịch sử; khi tài liệu và memory lệch nhau, tài liệu trong `docs/` thắng.
 
 > Từ **05-12-2026** repo đi qua bốn đợt: dọn sạch nguồn cũ (`622936d`, xoá 502 file / 17 427 611 B), tái cấu trúc
 > thành hai lane nguồn (`61eb567` + `33f1f97`), **dựng lại toàn bộ nguồn Legado** (**19** book source + **2** RSS
@@ -15,10 +15,11 @@
 |---|---|
 | Hiểu repo, entry point, data flow | `project/architecture.md` |
 | Tiếp tục công việc sau nhiều phiên | `project/decisions.md`, `project/lessons.md` |
-| Tạo/sửa nguồn Legado: quy trình, 11 tài liệu tham chiếu, 6 khuôn mẫu, nhật ký §1–§40 | `legado/skill/SKILL.md` |
+| Tạo/sửa nguồn Legado: quy trình, 12 tài liệu tham chiếu, khuôn mẫu, nhật ký | `.agents/skills/legado-source-kit/SKILL.md` |
+| Tạo nguồn mới từ template, build/validate | `../templates/README.md`, `../tools/cli/novela.py` |
 | Sửa book source Legado | `legado/books.md` |
 | Sửa RSS source Legado | `legado/rss.md` |
-| Kiểm kê 31 nguồn đang có (domain, số tab, cái bẫy) | `../legado/skill/references/09-source-inventory.md` |
+| Kiểm kê nguồn đang có (55 book source, 0 RSS tại 19-12-2026) | `../.agents/skills/legado-source-kit/references/09-source-inventory.md` |
 | Hợp đồng file nguồn mà validator kiểm tra | `../legado/books/README.md`, `../legado/rss/README.md` |
 | Khoá nguồn phim trên web: 10 lớp chống cào, từ TLS tới chắn bot | `phim/chong-cao-nguon-phim.md` |
 | Bảng vá hiện trạng web phim: 16 lỗi, cách vá, kết quả sau khi vá | `phim/bang-va-hien-trang.md` |
