@@ -71,10 +71,10 @@
 
 ## 2026-10-21 — Quy tắc cập nhật
 
-- Book source: sửa file trong `legado/books/`, chạy `python3 scripts/catalog.py build`.
+- Book source: sửa file trong `legado/books/`, chạy `python3 tools/cli/novela.py build`.
 - Extension: sửa source, chạy studio `pack`; không sửa zip bằng tay.
 - RSS: sửa source, cập nhật aggregate tay, chạy validator.
-- Trước commit: `python3 scripts/catalog.py validate`.
+- Trước commit: `python3 tools/cli/novela.py validate`.
 
 ## 2026-10-21 — Sửa icon lỗi định dạng và icon thiếu
 
@@ -128,15 +128,15 @@ trên không còn tồn tại.
 **Quyết định:** xoá sạch lane extension: thư mục kit + studio **393 file / 3 770 924 B**, tài liệu tương ứng trong
 `docs/` **7 file / 27 974 B**, catalog root `{metadata, data[]}` **208 B**, và trang hướng dẫn đăng chợ **7 676 B**
 trong `legado/skill/references/`. Bỏ luôn phần kiểm catalog extension (`ZIPS_DIR`, `ICONS_DIR`, `index.html`) khỏi
-`scripts/catalog.py`; script còn lại đúng hai hàm kiểm book source và RSS source. Trước khi xoá, đẩy tag
+`tools/cli/novela.py`; script còn lại đúng hai hàm kiểm book source và RSS source. Trước khi xoá, đẩy tag
 `backup/pre-...-20261205` (commit `9051fcd`, **480 file / 58 729 554 B**).
 
 **Lý do:** người dùng yêu cầu rõ và xác nhận lần hai — repo chỉ còn là xưởng làm nguồn Legado, không giữ lại kho
 kit, studio hay tài liệu của hệ extension nào khác.
 
 **Hệ quả:** repo còn **78 file**; `plugin.json` biến mất nên app chỉ cài được nguồn qua `sources.json` và
-`legado/rss/sources.json`. `python3 scripts/catalog.py validate` vẫn trả `OK: 0 errors, 0 warning(s)` và
-`python3 scripts/catalog.py build` tái tạo đúng `sources.json` **292 433 B / 19 phần tử** — hợp đồng Legado không đổi.
+`legado/rss/sources.json`. `python3 tools/cli/novela.py validate` vẫn trả `OK: 0 errors, 0 warning(s)` và
+`python3 tools/cli/novela.py build` tái tạo đúng `sources.json` **292 433 B / 19 phần tử** — hợp đồng Legado không đổi.
 Tên lane extension không còn xuất ở bất kỳ file nào (`git grep -in` trả 0 dòng); ai cần lại nội dung đó thì lấy từ tag
 backup nói trên.
 
@@ -160,7 +160,7 @@ sách và 2 nguồn RSS. Hai phát hiện buộc sửa công cụ:
 - `validate_rss()` bắt `ruleContent` phải là `@js:`, nhưng `manga18fx-rss` để trống `ruleContent` **có chủ đích**:
   khi rỗng, app mở article bằng WebView của chính nguồn RSS — nơi `preloadJs` có biến `java` để gắn nút
   "+ Thêm vào kệ". Luật nới thành "`ruleContent` rỗng HOẶC bắt đầu bằng `@js:`". Sau đó
-  `python3 scripts/catalog.py validate` trả `OK: 0 errors, 0 warning(s)`.
+  `python3 tools/cli/novela.py validate` trả `OK: 0 errors, 0 warning(s)`.
 
 ## 2026-12-16 — Web xem kho nguồn đọc thẳng raw theo nhánh, không sao chép dữ liệu
 
@@ -207,3 +207,25 @@ hoặc từ file mở cục bộ đều chạy.
   không dùng gradient; icon dùng lại `favicon.svg` của app (13 591 B) làm favicon và mark ở đầu/chân trang,
   thay cho ô chữ "N" tự vẽ.
 
+## 2026-12-19 — Thiết kế lại layout theo mô hình Ext-Vbook
+
+**Quyết định:** đưa skill chuẩn về `.agents/skills/legado-source-kit/` và giữ
+`.qoder/skills/legado-source-kit/SKILL.md` làm con trỏ mỏng (bỏ ignore cả `.qoder/`, chỉ ignore
+`.qoder/settings.local.json`). Tách `templates/` ra root theo loại nguồn: `book/{text,audio,comic,video}.json`
+(bookSourceType 0/1/2/4), `rss/default.json`, `snippets/` (4 khuôn `@js:`/exploreUrl cũ), cùng
+`expectation-table.md` và `harness_rule.py`. Gom tool vào `tools/`: `cli/novela.py` (create/build/validate/verify/
+web/encrypt), `cli/catalog.py` (logic dựng + kiểm), `devtools/` (3 script cầu nối), `web/updated.mjs`,
+`legacy/` (4 script `stv_*.mjs`), giữ `tools/encrypt_source.py`. `scripts/catalog.py` và `scripts/web_updated.mjs`
+còn lại chỉ là wrapper tương thích; workflow web dùng đường dẫn mới.
+
+Giữ nguyên mọi entrypoint dữ liệu: `legado/books/`, `legado/rss/`, `legado/rss/sources.json`, `sources.json` ở root,
+deep link và raw URL không đổi. `novela.py build` nay sinh lại cả `sources.json` và `legado/rss/sources.json`.
+
+**Lý do:** người dùng thấy layout của repo `hongtrantiende/Ext-Vbook` gọn và muốn kho này theo cùng khuôn:
+skill chuẩn một chỗ có con trỏ Qoder, template theo type, CLI/tool gom một thư mục, docs và README hướng dẫn rõ.
+
+**Hệ quả:** số nguồn/aggregate không đổi (55 book source, 0 RSS); mọi lệnh cũ qua `scripts/catalog.py` vẫn chạy
+nhờ wrapper; tài liệu, skill và `references/` đã trỏ đường dẫn mới. Số đo 19-12-2026:
+`.agents/skills/legado-source-kit/` **19 file / 470 259 B**, `templates/` **12 file / 18 192 B**,
+`tools/` **11 file / 47 433 B** (chưa tính `__pycache__`), `legado/books/` **55 JSON / 1 721 020 B**,
+`sources.json` **55 phan tu / 1 735 812 B**.

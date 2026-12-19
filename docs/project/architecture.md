@@ -5,7 +5,7 @@
 Một repo duy nhất phục vụ hai loại dữ liệu đọc được trong app Legado/Novela, tách **rạch ròi hai lane**:
 
 1. **Book source Legado** — JSON trong `legado/books/`; aggregate ở `sources.json` (root). Kỹ năng làm nguồn đi kèm
-   trong `legado/skill/`.
+   trong `.agents/skills/legado-source-kit/`.
 2. **RSS source Legado** — JSON trong `legado/rss/`; aggregate ở `legado/rss/sources.json`.
 
 Ngoài ra repo giữ **dữ liệu ngôn ngữ của app** — `dict.zip`, `VietPhrase.txt`, `Name.txt`, `PhienAm.txt`,
@@ -13,7 +13,27 @@ Ngoài ra repo giữ **dữ liệu ngôn ngữ của app** — `dict.zip`, `Viet
 
 Root giữ `sources.json` làm entry point duy nhất để app, link và thói quen sử dụng không bị phá.
 
-## Cây hiện tại (sau bốn đợt 05-12-2026, hai nguồn video/audio 06-12-2026 và đợt tách nguồn 08-12-2026)
+## Cây hiện tại (19-12-2026, layout kiểu Ext-Vbook)
+
+```text
+novela-sources/
+  .agents/skills/legado-source-kit/   skill chuan (SKILL.md, experience.md, references/, creation/, devtools/)
+  .qoder/skills/legado-source-kit/    con tro SKILL.md cho Qoder
+  templates/                          book/{text,audio,comic,video}.json, rss/default.json, snippets/, harness
+  tools/                              cli/{novela.py,catalog.py}, devtools/, web/updated.mjs, legacy/, encrypt_source.py
+  legado/books/                       55 book source (<slug>.json) + README
+  legado/rss/                         0 RSS source + sources.json ([]) + README
+  legado/fixtures/                    4 file do that qua cau noi
+  sources.json                        aggregate 55 book source o root
+  scripts/                            wrapper tuong thich catalog.py + web_updated.mjs
+  docs/, memory/, web/, .agents/AGENTS.md
+```
+
+Ghi chu: cac muc "Cay hien tai" va so do theo ngay ben duoi la lich su cac dot truoc, giu nguyen de doc
+`memory/` va `decisions.md`; so lieu moi vui long do lai bang `python3 tools/cli/novela.py validate` hoac
+`git ls-files` + `wc -c`.
+
+## Cây lịch sử (sau bốn đợt 05-12-2026, hai nguồn video/audio 06-12-2026 và đợt tách nguồn 08-12-2026)
 
 ```text
 Extransion-TTC/
@@ -86,10 +106,10 @@ Cây ở trên vẫn không sửa vì ràng buộc glyph khung.
 ### Book source Legado (đang chạy thật)
 
 ```text
-legado/books/*.json              (30 file)
-        │ python3 scripts/catalog.py build
+legado/books/*.json              (55 file, do 19-12-2026)
+        │ python3 tools/cli/novela.py build
         ▼
-sources.json (root, array 27)
+sources.json (root, array 55)
         │ deep link legado://import/importonline?src=<raw URL>/sources.json
         ▼
 Legado / Novela
@@ -97,15 +117,15 @@ Legado / Novela
 
 - `legado/books/skipped/` không được build vào aggregate.
 - `sources.json` root là **array**, không phải object.
-- `catalog.py build` **không** đụng tới RSS; `legado/rss/sources.json` phải cập nhật tay khi thêm hoặc gỡ nguồn RSS.
+- Từ 19-12-2026 `tools/cli/novela.py build` sinh lại **cả** `sources.json` ở root lẫn `legado/rss/sources.json`.
 
 ### RSS source Legado
 
 ```text
-legado/rss/{manga18fx-rss,sang-tac-viet-rss}.json
-        │ cập nhật tay sources.json (array đúng số nguồn)
+legado/rss/<slug>-rss.json        (hien 0 file, do 19-12-2026)
+        │ python3 tools/cli/novela.py build
         ▼
-legado/rss/sources.json (array 2)
+legado/rss/sources.json (array [])
         │ deep link legado://import/rssSource?src=...
         ▼
 Legado / Novela

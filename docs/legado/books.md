@@ -18,7 +18,7 @@ Lane `legado/` được dựng lại **toàn bộ** từ bản đã kiểm chứ
 | Nguồn dùng `exploreUrl` mảng JSON | **25/31** (ba nguồn dùng chuỗi `Tên::URL`: `damconuong`, `wikicv`, `sayhentai`; ba nguồn chuyển sang `@js:`: `alicesw-com`, `sang-tac-viet`, `sang-tac-viet-cn`) |
 
 Bảng chi tiết từng nguồn (domain, số tab, `customOrder`, cái bẫy của nó):
-`legado/skill/references/09-source-inventory.md`.
+`.agents/skills/legado-source-kit/references/09-source-inventory.md`.
 
 Số **1314** là tab tĩnh đếm trong file. Hai nguồn không còn tab tĩnh: `alicesw-com` (khối `@js:` dựng **50** tab
 từ API — danh mục, bảng xếp hạng, nhãn tự chọn) và `sang-tac-viet` (khối `@js:` dựng **67-68** tab = **66** tab cũ
@@ -279,7 +279,7 @@ Kiểm chứng (07-12, cầu nối + site đối chiếu từng cặp): `truong 
 "Nguyệt tìm táng Aigues lệ…" = không sort; `tu tien#moi` → "Tu tiên: Ta dựa vào thu về phế phẩm thành Thánh" =
 `sort=new`. Save 200, đọc lại DB: `searchUrl` 719 ký tự, không còn `::`/`&&`, 66 tab khám phá nguyên vẹn,
 `customOrder: 11`. `catalog.py validate` → `OK: 0 errors, 0 warning(s)`. Chưa xác nhận: cú gõ `#tag` bằng bàn phím
-thật của người dùng. Chi tiết `legado/skill/experience.md` §27 (đính chính) và §28.
+thật của người dùng. Chi tiết `.agents/skills/legado-source-kit/experience.md` §27 (đính chính) và §28.
 
 ### Khám phá cho nguồn đã cài sẵn (`twkan`, 07-12)
 
@@ -473,7 +473,7 @@ chở lại nguyên bộ từ điển. Thiết kế chốt (đang nằm trong `r
 Kết quả đo trên máy: khi cache HIT, văn bản **giống hệt** bản không cache (`OUT len` và hash FNV như nhau trên cả nhánh
 Việt lẫn nhánh Hán) và mỗi chương **bớt một request ~180 KB**. Một cái bẫy Rhino chỉ máy thật mới lộ: `return` ở cấp
 cao nhất của khối `@js:` nổ `EvaluatorException: invalid return` ngay lúc compile, còn `new Function` của Node thì im
-lặng — khối này phải để biểu thức cuối làm giá trị hoàn thành. Chi tiết lượt đo: `../legado/skill/experience.md`
+lặng — khối này phải để biểu thức cuối làm giá trị hoàn thành. Chi tiết lượt đo: `../.agents/skills/legado-source-kit/experience.md`
 §31 Vòng 5.
 
 ### Tách thành hai nguồn: vì sao `select` không đủ, và cookie jar mới là thủ phạm
@@ -793,7 +793,7 @@ hai đường giống hệt nhau. Route `recommend/homepage` vẫn bị loại: 
 sách, `tab_type=5` và `8` không có `book_data`, không có `next_offset` ở mức `data`.
 
 Hai ràng buộc giao nhau ở đây và chỉ nguồn này mới đụng: thể loại của trang Fanqie là **chữ Hán**, mà luật chữ cấm của
-lane (`legado/skill/references/08-repo-rules.md`) không cho phép ký tự U+3000-U+9FFF trong dòng thêm mới — nên từ khoá
+lane (`.agents/skills/legado-source-kit/references/08-repo-rules.md`) không cho phép ký tự U+3000-U+9FFF trong dòng thêm mới — nên từ khoá
 được lưu trong URL ở dạng **percent-code** (`query=%E7%8E%84%E5%B9%BB`), file nguồn vẫn **0** byte ngoài ASCII. Nhãn
 tab thì ngược lại, viết **tiếng Việt có dấu** (`Huyền Huyễn`, `Xuyên Không`, `Hào Môn`), và POST `/saveBookSource`
 giữ nguyên cả 202 nhãn — khác `twkan`, nơi `bookSourceName` chữ Hán bị DB thay bằng nhãn suy từ domain.
@@ -926,7 +926,7 @@ site (module `42014` / chunk `2014.00e271fdf4925842.js`) và cài vào `legado/b
 
 Các hàm jsLib liên quan: `ASW_ticket`, `ASW_rtk_sig`, `ASW_fnv`, `ASW_imul`, `ASW_b64`, `ASW_rc4`,
 `ASW_utf8`, `ASW_ustr`, `ASW_dec`, `ASW_http`, `ASW_J`. Khi sửa source phải sinh lại aggregate bằng
-`python3 scripts/catalog.py build` rồi `validate`; thử hai target Content/Info qua cầu nối WebSocket
+`python3 tools/cli/novela.py build` rồi `validate`; thử hai target Content/Info qua cầu nối WebSocket
 `bookSourceDebug` (key `--<URL>`/URL) sau khi `saveBookSource`.
 
 ## Aggregate
@@ -934,8 +934,8 @@ Các hàm jsLib liên quan: `ASW_ticket`, `ASW_rtk_sig`, `ASW_fnv`, `ASW_imul`, 
 `sources.json` ở root là **array** các object source active, build từ `legado/books/*.json`:
 
 ```bash
-python3 scripts/catalog.py build      # ghi sources.json, in ra "built ... with 31 book sources"
-python3 scripts/catalog.py validate   # kiểm book source + RSS source + aggregate
+python3 tools/cli/novela.py build      # ghi sources.json, in ra "built ... with 31 book sources"
+python3 tools/cli/novela.py validate   # kiểm book source + RSS source + aggregate
 ```
 
 Script bỏ qua file tên `sources.json` và mọi file trong `books/skipped/`, ghi indent 4, giữ nguyên dấu tiếng Việt
@@ -957,18 +957,18 @@ legado://import/importonline?src=https%3A%2F%2Fraw.githubusercontent.com%2Fhongt
 Thay vì dán tay, dùng dịch vụ web của app (HTTP `1122`, WebSocket debug `1123`):
 
 ```bash
-python3 legado/skill/devtools/scripts/bridge_debug.py \
+python3 tools/devtools/bridge_debug.py \
   --url <bridge> --src legado/books/<slug>.json --save <key...>
 ```
 
 Đủ **5** target mới tính là xong: `URL` (Info), `Nhãn::URL` (Khám phá), `++URL` (Toc), `--URL` (Content),
-và từ khoá tìm kiếm. Quy trình 8 bước và các luật sắt: `legado/skill/SKILL.md`.
+và từ khoá tìm kiếm. Quy trình 8 bước và các luật sắt: `.agents/skills/legado-source-kit/SKILL.md`.
 
 ## Thêm / gỡ source
 
 Thêm:
 1. Tạo `legado/books/<slug>.json` (slug latin hoá không dấu).
-2. `python3 scripts/catalog.py build && python3 scripts/catalog.py validate`.
+2. `python3 tools/cli/novela.py build && python3 tools/cli/novela.py validate`.
 3. Test đủ 5 target trên máy thật rồi mới commit **cả** file nguồn lẫn `sources.json`.
 
 Gỡ: xoá file, build lại, validate — không để phần tử mồ côi trong aggregate. Muốn giữ mà không phát hành thì dời vào
@@ -991,7 +991,7 @@ Gỡ: xoá file, build lại, validate — không để phần tử mồ côi tr
 | Source không xuất hiện | file nằm trong `skipped/`, `enabled: false`, hoặc chưa build |
 | Tìm kiếm rỗng | rule search sai / domain đổi |
 | Mục lục rỗng | rule toc sai, site chặn, hoặc thiếu `tocUrl` cố ý mà rule không đọc lại HTML trang sách |
-| Chương rỗng | rule content sai, nội dung mã hoá hoặc lazy — xem `legado/skill/references/04-anti-scraping.md` |
+| Chương rỗng | rule content sai, nội dung mã hoá hoặc lazy — xem `.agents/skills/legado-source-kit/references/04-anti-scraping.md` |
 | Trùng source | hai file cùng `bookSourceUrl` |
 
 ### Lượt v9 (15-12): web hiện sẵn tên nhờ JS trang tự nhận và lưu trong trình duyệt, app đọc nguyên văn API

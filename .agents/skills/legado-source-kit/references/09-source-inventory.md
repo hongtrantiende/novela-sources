@@ -67,7 +67,7 @@ Hai `RssSource` (`legado/rss/`):
 
 **Luật validate mới (đợt dựng lại 05-12):** `ruleDescription` bắt buộc rỗng, còn `ruleContent` được phép **rỗng có chủ
 đích** — để trống thì app mở bài bằng WebView của chính nguồn RSS, nơi `preloadJs` gắn nút thêm vào kệ; nếu có nội
-dung thì phải bắt đầu bằng `@js:`. Xem `scripts/catalog.py` `validate_rss()`.
+dung thì phải bắt đầu bằng `@js:`. Xem `tools/cli/catalog.py` `validate_rss()`.
 
 **Quy ước đặt tên (đã chốt, đừng bàn lại):** `bookSourceName` = nhãn chính của domain, viết hoa chữ cái đầu, giữ phần
 còn lại; thương hiệu thật (kể cả chữ Hán) nằm trong `bookSourceComment`, không nằm ở tên.
@@ -110,7 +110,7 @@ với sách đầu tiên site trả cho từng sort. Chi tiết `experience.md` 
 
 **Nguồn audio (06-12):** `metruyenaudio` chứng minh khuôn cho `bookSourceType: 1` — khác nguồn chữ ở đúng
 một chỗ: `ruleContent.content` phải trả URL media tuyệt đối (fork `AudioPlay.kt:190-197` dùng chính giá trị đó
-làm link phát), không trả văn bản. Chi tiết bẫy: `legado/skill/experience.md` §24.
+làm link phát), không trả văn bản. Chi tiết bẫy: `.agents/skills/legado-source-kit/experience.md` §24.
 
 **Nguồn video (06-12):** `tutienhoi` là nguồn `bookSourceType: 4` đầu tiên không có API chống lưng — ba nguồn
 `Video 18+` (`topxx`, `hentaiz`, `hentaivietsub`) đều lấy dữ liệu từ JSON endpoint hoặc DOM thuần, còn ở đây mọi

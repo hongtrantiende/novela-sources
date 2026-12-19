@@ -1,0 +1,66 @@
+{
+    "bookSourceComment": "{{SOURCE_COMMENT}}",
+    "bookSourceGroup": "{{SOURCE_GROUP}}",
+    "bookSourceName": "{{SOURCE_NAME}}",
+    "bookSourceType": 4,
+    "bookSourceUrl": "{{SOURCE_URL}}",
+    "bookUrlPattern": "",
+    "customButton": false,
+    "customOrder": 0,
+    "enabled": true,
+    "enabledCookieJar": true,
+    "enabledExplore": true,
+    "eventListener": false,
+    "exploreUrl": "",
+    "header": "",
+    "jsLib": "",
+    "lastUpdateTime": 0,
+    "loginCheckJs": "",
+    "loginUi": "",
+    "loginUrl": "",
+    "respondTime": 180000,
+    "ruleBookInfo": {
+        "author": "",
+        "coverUrl": "",
+        "init": "",
+        "intro": "",
+        "kind": "",
+        "lastChapter": "",
+        "name": "",
+        "tocUrl": ""
+    },
+    "ruleContent": {
+        "content": "",
+        "nextContentUrl": "",
+        "replaceRegex": ""
+    },
+    "ruleExplore": {
+        "author": "",
+        "bookList": "",
+        "bookUrl": "",
+        "coverUrl": "",
+        "intro": "",
+        "kind": "",
+        "lastChapter": "",
+        "name": ""
+    },
+    "ruleSearch": {
+        "author": "",
+        "bookList": "",
+        "bookUrl": "",
+        "checkKeyWord": "",
+        "coverUrl": "",
+        "intro": "",
+        "kind": "",
+        "lastChapter": "",
+        "name": ""
+    },
+    "ruleToc": {
+        "chapterList": "",
+        "chapterName": "",
+        "chapterUrl": "",
+        "nextTocUrl": ""
+    },
+    "searchUrl": "",
+    "weight": 0
+}

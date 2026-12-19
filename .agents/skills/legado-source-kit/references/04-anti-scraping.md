@@ -9,7 +9,7 @@ Chính script của site gọi `sort(parseInt(coeb8b84))`.
 Cách vượt: `ruleToc.chapterList = @js:` — tách khối theo marker `BCsectionTwo-top-chapter`, đọc ba attribute,
 `java.base64Decode`, sắp theo số, nối `host` từ `baseUrl`, trả **`Packages.java.util.ArrayList`** chứa chuỗi HTML
 `<a href="...">tên</a>`. Đo: trang 1 = **100** mục, trang 2 = **47** mục.
-Khuôn sẵn: [templates/js-toc-shuffled.js](../templates/js-toc-shuffled.js).
+Khuôn sẵn: [templates/snippets/js-toc-shuffled.js](../../../../templates/snippets/js-toc-shuffled.js).
 
 ## Lớp 2 — Nội dung bị mã hoá (case Feixingwen)
 
@@ -20,7 +20,7 @@ HTML trang chương chỉ có ~**640–674** ký tự trần rồi tới ~14 đo
 Cách vượt: giải **ngay trong `@js:`** bằng JDK (`Packages.javax.crypto.Cipher` + `Packages.android.util.Base64` +
 `Packages.java.security.MessageDigest`) — **không WebView**. Đo: chương 444005078278214 ra **4 130 B HTML / 3 850 ký tự thô
 → 2 674 sau lọc**; chương 444005078822983 ra **3 568 B / 3 057 ký tự**.
-Khuôn sẵn: [templates/js-content-aes.js](../templates/js-content-aes.js).
+Khuôn sẵn: [templates/snippets/js-content-aes.js](../../../../templates/snippets/js-content-aes.js).
 
 ## Lớp 3 — Watermark nằm **sau** lớp giải mã (chính ca này làm lộ bug chậm nhất)
 

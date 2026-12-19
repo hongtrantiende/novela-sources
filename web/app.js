@@ -159,7 +159,7 @@ function ruleStats(raw, fields) {
   return { jsBlocks, chars };
 }
 
-/* Số tab theo định nghĩa đã chốt ở legado/skill/experience.md §31: exploreUrl la @js: thi tra -1 (tab dong),
+/* Số tab theo định nghĩa đã chốt ở .agents/skills/legado-source-kit/experience.md §31: exploreUrl la @js: thi tra -1 (tab dong),
    mang JSON thi dem phan tu, chuoi tinh thi lay max(so dong tach theo xuong dong va "&&", so "::").
    Doi chieu: 31 nguon sach ra dung 1314 tab tinh, khop README. */
 function tabStats(text) {

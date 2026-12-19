@@ -16,9 +16,9 @@ Tool: **`docs/dev/tools/novela-up`** copy vào Termux (`pkg install -y caddy clo
 ## B. Helper và hợp lệ của key
 
 ```bash
-python3 .qoder/skills/legado-source-devtools/scripts/bridge_debug.py \
+python3 tools/devtools/bridge_debug.py \
     --url https://<ten>.trycloudflare.com --user qoder --pass "$(cat /root/.novela_pass)" \
-    --src .qoder/sources/<nguon>.json [--save] [--log /tmp/x.log] [--timeout 60] \
+    --src legado/books/<nguon>.json [--save] [--log /tmp/x.log] [--timeout 60] \
     "<tu-khoa>"  "https://.../book/123.html"  "++https://.../catalog/"  "=https://.../txt.html"  "Nhan::https://.../rank/"
 ```
 

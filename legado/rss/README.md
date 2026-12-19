@@ -1,6 +1,6 @@
 # `legado/rss/` — RSS source Legado
 
-Mỗi nguồn một file `<slug>.json`. Yêu cầu mà `scripts/catalog.py validate` kiểm tra:
+Mỗi nguồn một file `<slug>.json`. Yêu cầu mà `tools/cli/novela.py validate` kiểm tra:
 
 | Trường | Ràng buộc |
 |---|---|
@@ -11,8 +11,9 @@ Mỗi nguồn một file `<slug>.json`. Yêu cầu mà `scripts/catalog.py valid
 | `ruleArticles` | phải có |
 
 Aggregate `rss/sources.json` là mảng, số phần tử **phải đúng** bằng số file nguồn trong thư mục này
-(không tính `sources.json`). `sources.json` viết tay một lần khi thêm nguồn — `catalog.py build` chỉ dựng
-`sources.json` của **book source** ở root, không đụng tới RSS.
+(không tính `sources.json`). Từ 19-12-2026 `python3 tools/cli/novela.py build` sinh lại cả `sources.json` ở root
+lẫn `rss/sources.json`; nguồn mới tạo bằng `python3 tools/cli/novela.py create --type rss ...` (template
+`templates/rss/default.json`).
 
 ## Trạng thái hiện tại (đo 05-12-2026)
 

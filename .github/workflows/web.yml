@@ -31,7 +31,7 @@ jobs:
         with:
           fetch-depth: 0
       - name: Generate update timestamps
-        run: node scripts/web_updated.mjs web/updated.json
+        run: node tools/web/updated.mjs web/updated.json
       - uses: actions/configure-pages@v5
         with:
           enablement: true

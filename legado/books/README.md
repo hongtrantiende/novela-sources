@@ -1,25 +1,26 @@
 # `legado/books/` — book source Legado
 
 Mỗi nguồn sách một file JSON tên `<slug>.json` (`slug` latin hoá không dấu, không thêm chữ "Truyen/Doc/Sach").
-Trường bắt buộc theo `scripts/catalog.py`: `bookSourceName`, `bookSourceUrl`, và ít nhất một trong
+Trường bắt buộc theo `tools/cli/catalog.py`: `bookSourceName`, `bookSourceUrl`, và ít nhất một trong
 `ruleSearch` / `ruleToc` / `ruleContent` phải có nội dung.
 
 Aggregate sinh tự động, **không sửa tay**:
 
 ```bash
-python3 scripts/catalog.py build      # ghi sources.json ở root repo
-python3 scripts/catalog.py validate   # kiểm cả book lẫn RSS
+python3 tools/cli/novela.py create --type text --source "https://domain.com"   # scaffold tu template
+python3 tools/cli/novela.py build      # ghi sources.json o root + legado/rss/sources.json
+python3 tools/cli/novela.py validate   # kiem ca book lan RSS
 ```
 
 Muốn giữ một nguồn ngoài aggregate (nguồn chờ, nguồn dễ chết) thì đặt vào `books/skipped/`.
 Hai loại file backup bị `.gitignore`: `*.orig.json` và `*.V*-device-backup.json`.
 
 Nguồn cần chia sẻ công khai nhưng không lộ rule/script: giữ metadata cơ bản dạng thường và mã hoá
-từng trường nội dung bằng `NVS1:` (`tools/encrypt_source.py --partial`, key qua `NVS1_KEY_HEX`).
-Chi tiết: `../skill/references/12-source-encryption.md`.
+từng trường nội dung bằng `NVS1:` (`tools/cli/novela.py encrypt <file> --partial` (hoac `tools/encrypt_source.py`), key qua `NVS1_KEY_HEX`).
+Chi tiết: `../../.agents/skills/legado-source-kit/references/12-source-encryption.md`.
 
-Cách viết rule: đọc `../skill/creation/SKILL.md`. Kinh nghiệm thực chiến: `../skill/experience.md`.
-Kiểm kê đầy đủ kèm số đo từng nguồn: `../skill/references/09-source-inventory.md`.
+Cách viết rule: đọc `../../.agents/skills/legado-source-kit/creation/SKILL.md`. Kinh nghiệm thực chiến: `../../.agents/skills/legado-source-kit/experience.md`.
+Kiểm kê đầy đủ kèm số đo từng nguồn: `../../.agents/skills/legado-source-kit/references/09-source-inventory.md`.
 
 ## Trạng thái hiện tại (đo 14-12-2026, sau khi dựng mới `languoduanju` (nguồn thứ **30**) và `baiduo` (nguồn thứ **31**), video kiểu **4**, **28** tab Khám phá (33 phần tử); lượt 13-12 đổi tên + mở tab cho `banshanren` lên **41** tab (46 phần tử)
 
@@ -44,7 +45,7 @@ Nhóm (`bookSourceGroup`, đếm theo phần trước dấu `;`, nên `Tiếng V
 **`sang-tac-viet` là nguồn duy nhất cho chọn kiểu sắp xếp lúc tìm kiếm** — nhưng **không** bằng nhãn `searchUrl`
 (fork chỉ chạy URL đầu tiên, không có UI chọn sub-source) và **không** bằng biến nguồn (`ReferenceError`); mà bằng
 đuôi từ khoá: `truong sinh#tuan`, `tu tien#moi`, `truong sinh#khong`. Không ghi gì = **lượt đọc tổng** (`sort=view`).
-Bảng tag + số đo đối chiếu site: `../skill/experience.md` §28.
+Bảng tag + số đo đối chiếu site: `../../.agents/skills/legado-source-kit/experience.md` §28.
 
 **Từ 08-12, `sang-tac-viet.json` là gương của DB máy** (07-12 trở về trước repo giữ bản miền `sangtacviet.com`,
 khác bản đang chạy ở **15/25** trường). Ba thứ mới, đều đã đo trên máy qua cầu nối:
@@ -100,7 +101,7 @@ nhãn ô nhập phải trùng tuyệt đối giữa `loginUi[i].name` và các k
 khop **5/5**), còn `ruleBookInfo.init` chỉ ghi một khoá `so["ID truyện"]` — đổi chữ là mất luôn phần điền sẵn ID. Chữ Hán còn lại **113** ký tự đều là khoá tra cứu
 trong `jsLib` (110) hoặc dấu câu fullwidth (3), không hiển thị ra UI. Đã gỡ hết icon ở nhãn tab Khám phá, màn đăng
 nhập và mọi chuỗi rule hiển thị; dấu tick `U+2714` đổi thành `*`. Chi tiết: `../../docs/legado/books.md` và
-`../skill/experience.md` §30.
+`../../.agents/skills/legado-source-kit/experience.md` §30.
 
 **`truyendich` là nguồn dựng mới 11-12** (`truyendich.me`, thương hiệu trong `<title>` là TruyenDichAI) —
 web dịch truyện sang tiếng Việt, mỗi truyện có **hai bản** (Dịch AI và Convert) dùng chung một slug, nên
@@ -129,8 +130,8 @@ phẩy thành **hai chip** "2" và "454" → rule chặn dấu phẩy bằng `##
 Và site có cửa chống bot thật: sau vài chục request từ một IP thì chapter API trả `trust_challenge=verify_now`
 kèm `content` rỗng, HTML chương nhét khối `mystic-cipher` và bỏ trống `#original-content-tab` — nguồn **không**
 vượt cửa đó, chỉ giảm tốc (`concurrentRate` `1/900`, `enabledCookieJar`) và để `ruleContent` rơi AI → convert →
-HTML → trả rỗng. Số đo 5 mốc trên máy và chi tiết rule: `../skill/references/09-source-inventory.md`,
-`../skill/experience.md` §35.
+HTML → trả rỗng. Số đo 5 mốc trên máy và chi tiết rule: `../../.agents/skills/legado-source-kit/references/09-source-inventory.md`,
+`../../.agents/skills/legado-source-kit/experience.md` §35.
 
 Lịch sử: **10** nguồn cũ (`dualeotruyenkf`, `gongzicp`, `jjwxc`, `mangaball`, `novel-archive`, `novela`,
 `damconuong`, `manga18fx`, `sang-tac-viet`, `wikicv` — 286 789 B) bị xoá ngày 05-12 ở commit `622936d`; đợt dựng lại
@@ -199,7 +200,7 @@ CJK/emoji — đó là dữ liệu nguồn có từ trước, không phải văn
 - `hongguoduanju.json` (order 102): offline **65/65**, đã cài lại vào app sau khi bật đăng nhập và đo qua cầu nối
   không hồi quy (Search 10, Khám phá 3 tab × 24, Toc 5, Content ra MP4 thật); vô danh thì mỗi phim chỉ giai được
   **3-5 tập đầu** kể cả phim `pay_type: 0` — đây là cửa tài khoản nên nguồn đã bật `enabledCookieJar` + `loginUrl`,
-  **chưa đo lại sau khi người dùng đăng nhập**, và chưa có ai bấm play thật (`legado/skill/experience.md` §26).
+  **chưa đo lại sau khi người dùng đăng nhập**, và chưa có ai bấm play thật (`.agents/skills/legado-source-kit/experience.md` §26).
   Lượt 08-12 đổi lại thứ tự giai URL: hai endpoint play-info **chỉ trả 200 khi chạy trong app** (gọi từ sandbox ra
   `400`), còn đường công khai `/video/public/<item_id>/360p.mp4` đo `mvhd` ra **đúng 10.0 giây** — bản xem thử, nên để
   cuối kèm toast. Bản full của một tập qua `fallback-play-info` đo `content-length` **18 536 692 B**.
@@ -207,7 +208,7 @@ CJK/emoji — đó là dữ liệu nguồn có từ trước, không phải văn
   (`metruyenaudio`, `tutienhoi`, `hongguoduanju`, khám phá của `twkan`, bản Việt hoá `alicesw-com`, bản tách
   `sang-tac-viet-cn`) hoặc gương từ DB máy (`sayhentai`); muốn chắc phải
   test lại qua dịch vụ web 1122/1123 bằng
-  `../skill/devtools/scripts/bridge_debug.py`.
+  `../../tools/devtools/bridge_debug.py`.
 - `twkan.json` (order 1): khám phá mới thêm đã cài vào DB máy và đo thật qua cầu nối — cả 5 tab xếp hạng + một số tab
   thể loại ra sách, phân trang khác nhau, chuỗi Info → Toc → Content chạy suốt (có truyện 1742 chương). Các tab thể
   loại còn lại dùng đúng khuôn URL đã đo nên chưa mở từng tab.

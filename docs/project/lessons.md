@@ -17,7 +17,7 @@ Tài liệu này là bản gọn, đã kiểm chứng. Log gốc nằm ở `memo
 - `sources.json` root là array object source, không phải array URL.
 - Chỉ build từ `legado/books/*.json`; bỏ qua `skipped/`.
 - Source chưa test không nên vào aggregate.
-- Sau khi sửa, chạy `python3 scripts/catalog.py validate`.
+- Sau khi sửa, chạy `python3 tools/cli/novela.py validate`.
 - Không có `bookSourceUrl` là validator loại cả nguồn khỏi aggregate mà không báo thành lỗi riêng; kiểm tra số phần
   tử của `sources.json` sau mỗi lần `build` (hiện phải là **19**).
 
@@ -71,7 +71,7 @@ Tài liệu này là bản gọn, đã kiểm chứng. Log gốc nằm ở `memo
   `java.clearCookie`, `java.refreshExplore`.
 - `Math.imul` không chắc có trong Rhino; tự viết `imul` 32-bit cho FNV-1a.
 - Nguồn `alicesw-com` đọc chương qua reader ticket + RC4 warm-up 256 vòng; chi tiết endpoint/chữ ký/giải mã nằm ở
-  `docs/legado/books.md` mục "Đọc chương mã hoá bằng reader ticket" và `legado/skill/experience.md` §50.
+  `docs/legado/books.md` mục "Đọc chương mã hoá bằng reader ticket" và `.agents/skills/legado-source-kit/experience.md` §50.
 
 ## Vận hành repo
 
@@ -80,3 +80,10 @@ Tài liệu này là bản gọn, đã kiểm chứng. Log gốc nằm ở `memo
 - Raw GitHub có cache; sau push có thể cần chờ hoặc purge.
 - Mỗi lượt đổi cấu trúc phải cập nhật cả `README.md`, `.agents/AGENTS.md`, `docs/project/architecture.md` rồi đo lại số
   bằng `git ls-files` + `wc -c`, vì tài liệu toàn khẳng định kèm số đo.
+
+- Mô hình Ext-Vbook: skill chuẩn đặt ở `.agents/skills/<ten>/`, còn `.qoder/skills/<ten>/SKILL.md` chỉ là con trỏ
+  mỏng để Qoder tự khám phá. Template tách theo `type`, CLI gom ở `tools/cli/`, và mọi script phụ trợ nên nằm dưới
+  `tools/` thay vì rải trong `scripts/` hay trong lòng skill. Khi đổi chỗ skill, phải cập nhật link tương đối trong
+  `SKILL.md`, `creation/`, `devtools/`, `references/` và giữ wrapper tương thích cho lệnh cũ.
+- Trước khi commit: `git grep -n "legado/skill\|scripts/catalog"` phải rỗng (trừ wrapper và ghi chú lịch sử), và
+  `python3 tools/cli/novela.py validate` + `verify` phải trả `OK`.
