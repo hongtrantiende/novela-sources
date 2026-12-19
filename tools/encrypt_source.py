@@ -6,7 +6,10 @@ import os
 import sys
 from pathlib import Path
 
-from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+try:
+    from cryptography.hazmat.primitives.ciphers.aead import AESGCM
+except ImportError:
+    AESGCM = None
 
 # Khoa khong duoc luu trong repo cong khai; truyen qua bien moi truong NVS1_KEY_HEX.
 DEFAULT_KEY_HEX = os.environ.get("NVS1_KEY_HEX", "")
@@ -35,6 +38,11 @@ BASIC_FIELDS = {
 }
 
 
+def require_crypto():
+    if AESGCM is None:
+        raise RuntimeError("missing dependency: pip install cryptography")
+
+
 def key_bytes(key_hex=DEFAULT_KEY_HEX):
     if not key_hex:
         raise ValueError("missing key: set NVS1_KEY_HEX (64 hex chars)")
@@ -45,12 +53,14 @@ def key_bytes(key_hex=DEFAULT_KEY_HEX):
 
 
 def encrypt_bytes(data, key_hex=DEFAULT_KEY_HEX):
+    require_crypto()
     nonce = os.urandom(NONCE_SIZE)
     ciphertext = AESGCM(key_bytes(key_hex)).encrypt(nonce, data, None)
     return MAGIC + nonce + ciphertext
 
 
 def decrypt_bytes(package, key_hex=DEFAULT_KEY_HEX):
+    require_crypto()
     if not package.startswith(MAGIC):
         raise ValueError("invalid NVS1 package: missing magic")
     nonce = package[4 : 4 + NONCE_SIZE]
