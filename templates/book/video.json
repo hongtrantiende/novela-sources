@@ -5,11 +5,14 @@
     "bookSourceType": 4,
     "bookSourceUrl": "{{SOURCE_URL}}",
     "bookUrlPattern": "",
+    "concurrentRate": "",
+    "coverDecodeJs": "",
     "customButton": false,
     "customOrder": 0,
     "enabled": true,
     "enabledCookieJar": true,
     "enabledExplore": true,
+    "enabledSearch": true,
     "eventListener": false,
     "exploreUrl": "",
     "header": "",
@@ -21,18 +24,29 @@
     "respondTime": 180000,
     "ruleBookInfo": {
         "author": "",
+        "canReName": "",
         "coverUrl": "",
         "init": "",
         "intro": "",
         "kind": "",
         "lastChapter": "",
         "name": "",
-        "tocUrl": ""
+        "tocUrl": "",
+        "updateTime": "",
+        "wordCount": ""
     },
     "ruleContent": {
+        "callBackJs": "",
         "content": "",
+        "imageDecode": "",
+        "imageStyle": "",
         "nextContentUrl": "",
-        "replaceRegex": ""
+        "payAction": "",
+        "replaceRegex": "",
+        "sourceRegex": "",
+        "themeAware": false,
+        "title": "",
+        "webJs": ""
     },
     "ruleExplore": {
         "author": "",
@@ -42,7 +56,9 @@
         "intro": "",
         "kind": "",
         "lastChapter": "",
-        "name": ""
+        "name": "",
+        "updateTime": "",
+        "wordCount": ""
     },
     "ruleSearch": {
         "author": "",
@@ -53,14 +69,23 @@
         "intro": "",
         "kind": "",
         "lastChapter": "",
-        "name": ""
+        "name": "",
+        "updateTime": "",
+        "wordCount": ""
     },
     "ruleToc": {
         "chapterList": "",
         "chapterName": "",
         "chapterUrl": "",
-        "nextTocUrl": ""
+        "formatJs": "",
+        "isPay": "",
+        "isVip": "",
+        "isVolume": "",
+        "nextTocUrl": "",
+        "preUpdateJs": "",
+        "updateTime": ""
     },
     "searchUrl": "",
+    "variableComment": "",
     "weight": 0
 }
