@@ -50,7 +50,7 @@
     "ruleToc": {
         "chapterList": "@css:div#dsc a.ch",
         "chapterName": "@css:.ch-title@text",
-        "chapterUrl": "href",
+        "chapterUrl": "href\n@js:(function(){var u=String(result||'').trim();if(!u)return '';if(/^https?:\\/\\//i.test(u))return u;if(u.indexOf('//')==0)return 'https:'+u;var b=String(baseUrl||'');var m=b.match(/^(https?:\\/\\/[^\\/]+)/i);if(!m)return u;if(u.charAt(0)=='/')return m[1]+u;var p=b.replace(/^https?:\\/\\/[^\\/]+/i,'').split(/[?#]/)[0].replace(/[^\\/]*$/,'');return m[1]+p+u;})()",
         "nextTocUrl": "@js:(function(){var h=String(src||result||'');var b=String(baseUrl||'');var m=b.match(/[?&]p=([0-9]+)/);var cur=1;if(m)cur=parseInt(m[1],10);if(cur!==1)return '';var mx=0,r=/p=([0-9]+)[^\"']*order=asc/g,x;while((x=r.exec(h))){var n=parseInt(x[1],10);if(n>mx)mx=n;}if(mx<2)return '';var base=b.split('#')[0].split('?')[0];var out=[];for(var i=2;i<=mx;i++){out.push(base+'?tab=chuong&p='+i+'&order=asc');}return out.join('\\n');})()"
     },
     "searchUrl": "https://macthu.fun/v3/tim?q={{key}}&p={{page}}",

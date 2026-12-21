@@ -55,7 +55,7 @@
     "ruleToc": {
         "chapterList": "ul:nth-of-type(2)@li",
         "chapterName": "span.name@text",
-        "chapterUrl": "a@href",
+        "chapterUrl": "a@href\n@js:(function(){var u=String(result||'').trim();if(!u)return '';if(/^https?:\\/\\//i.test(u))return u;if(u.indexOf('//')==0)return 'https:'+u;var b=String(baseUrl||'');var m=b.match(/^(https?:\\/\\/[^\\/]+)/i);if(!m)return u;if(u.charAt(0)=='/')return m[1]+u;var p=b.replace(/^https?:\\/\\/[^\\/]+/i,'').split(/[?#]/)[0].replace(/[^\\/]*$/,'');return m[1]+p+u;})()",
         "isVip": ""
     },
     "searchUrl": "https://book.qq.com/api/booksearch/query?keyWord={{key}}&pageNo={{page}}&pageSize=10",

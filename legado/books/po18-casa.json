@@ -22,7 +22,7 @@
   },
   "ruleContent": {
     "content": "#rtext@html##<a[^>]*>↑返回顶部↑</a>##",
-    "nextContentUrl": "#linkNext@href##^https?://[^/]+/modules/.*$##"
+    "nextContentUrl": ""
   },
   "ruleExplore": {
     "author": "div.author:nth-child(2)@text##作者：##",

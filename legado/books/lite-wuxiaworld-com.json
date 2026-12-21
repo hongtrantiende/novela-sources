@@ -40,7 +40,7 @@
     "ruleToc": {
         "chapterList": "class.toc.0@tag.a",
         "chapterName": "text",
-        "chapterUrl": "href",
+        "chapterUrl": "href\n@js:(function(){var u=String(result||'').trim();if(!u)return '';if(/^https?:\\/\\//i.test(u))return u;if(u.indexOf('//')==0)return 'https:'+u;var b=String(baseUrl||'');var m=b.match(/^(https?:\\/\\/[^\\/]+)/i);if(!m)return u;if(u.charAt(0)=='/')return m[1]+u;var p=b.replace(/^https?:\\/\\/[^\\/]+/i,'').split(/[?#]/)[0].replace(/[^\\/]*$/,'');return m[1]+p+u;})()",
         "nextTocUrl": "@css:a.btn.next@href"
     },
     "searchUrl": "@js:WW.search.call(this,key,page)",

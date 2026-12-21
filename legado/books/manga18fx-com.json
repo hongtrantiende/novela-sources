@@ -50,7 +50,7 @@
     "ruleToc": {
         "chapterList": "@js:var els = java.getElements('.row-content-chapter li'); var out = []; for (var i = els.size() - 1; i >= 0; i--) { out.push(els.get(i)); } out;",
         "chapterName": "@CSS:a.chapter-name@text",
-        "chapterUrl": "@CSS:a.chapter-name@href"
+        "chapterUrl": "@CSS:a.chapter-name@href\n@js:(function(){var u=String(result||'').trim();if(!u)return '';if(/^https?:\\/\\//i.test(u))return u;if(u.indexOf('//')==0)return 'https:'+u;var b=String(baseUrl||'');var m=b.match(/^(https?:\\/\\/[^\\/]+)/i);if(!m)return u;if(u.charAt(0)=='/')return m[1]+u;var p=b.replace(/^https?:\\/\\/[^\\/]+/i,'').split(/[?#]/)[0].replace(/[^\\/]*$/,'');return m[1]+p+u;})()"
     },
     "searchUrl": "https://img01.manga18fx.com/search?q={{key}}&page={{page}}",
     "weight": 0
