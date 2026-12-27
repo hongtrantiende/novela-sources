@@ -1,0 +1,58 @@
+{
+  "bookSourceName": "Viet69 Video",
+  "bookSourceUrl": "https://viet69.be",
+  "bookSourceGroup": "Video",
+  "bookSourceType": 4,
+  "bookSourceComment": "Video Viet69 (viet69.be). Luong phat: trang chi tiet -> may chu nhung emb.cd-vs.com -> MP4 Googlevideo kem cookie Blogger (thieu cookie bi 403, da do tren dien thoai: co cookie tra 206 video/mp4).",
+  "bookUrlPattern": "https://viet69\\.be/[^/]+/",
+  "customOrder": 999,
+  "enabled": true,
+  "enabledCookieJar": true,
+  "enabledExplore": true,
+  "enabledSearch": true,
+  "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.6367.82 Mobile Safari/537.36\",\"Referer\":\"https://viet69.be/\"}",
+  "searchUrl": "https://viet69.be/?s={{key}}&paged={{page}}",
+  "exploreUrl": "[{\"title\": \"Mới nhất\", \"url\": \"https://viet69.be/page/{{page}}/\"}, {\"title\": \"Sex Việt\", \"url\": \"https://viet69.be/sex-viet/page/{{page}}/\"}, {\"title\": \"Xem nhiều\", \"url\": \"https://viet69.be/xem-nhieu/page/{{page}}/\"}, {\"title\": \"Yêu thích\", \"url\": \"https://viet69.be/yeu-thich/page/{{page}}/\"}, {\"title\": \"Bình luận\", \"url\": \"https://viet69.be/binh-luan/page/{{page}}/\"}, {\"title\": \"Check hàng\", \"url\": \"https://viet69.be/check-hang/page/{{page}}/\"}, {\"title\": \"Camera\", \"url\": \"https://viet69.be/camera/page/{{page}}/\"}]",
+  "ruleSearch": {
+    "bookList": "@css:div.item-video",
+    "name": "@css:.entry-title a@text||a.clip-link@title",
+    "author": "",
+    "intro": "",
+    "kind": "",
+    "lastChapter": "@css:.stats .views .count@text",
+    "bookUrl": "@css:a.clip-link@href",
+    "coverUrl": "@css:.thumb img@src",
+    "wordCount": "",
+    "checkKeyWord": "viet"
+  },
+  "ruleExplore": {
+    "bookList": "@css:div.item-video",
+    "name": "@css:.entry-title a@text||a.clip-link@title",
+    "author": "",
+    "intro": "",
+    "kind": "",
+    "lastChapter": "@css:.stats .views .count@text",
+    "bookUrl": "@css:a.clip-link@href",
+    "coverUrl": "@css:.thumb img@src",
+    "wordCount": ""
+  },
+  "ruleBookInfo": {
+    "name": "@css:h1.entry-title@text||.entry-title@text",
+    "author": "",
+    "intro": "@css:meta[property=\"og:description\"]@content",
+    "kind": "@css:.entry-tags@text",
+    "coverUrl": "@css:meta[property=\"og:image\"]@content",
+    "tocUrl": "@js:String(baseUrl||'').split('#')[0]",
+    "lastChapter": "",
+    "wordCount": ""
+  },
+  "ruleToc": {
+    "chapterList": "@js:(function(){var out=new Packages.java.util.ArrayList();out.add(String('<a href=\"'+String(baseUrl||'').split('#')[0]+'\">Xem video</a>'));return out;})()",
+    "chapterName": "text",
+    "chapterUrl": "href",
+    "nextTocUrl": ""
+  },
+  "ruleContent": {
+    "content": "@js:(function(){\nvar html=String(src||result||'');\nvar m=html.match(/data-movie=\"([^\"]+)\"/);\nif(!m)throw new Error('Viet69: khong thay ma video tren trang');\nvar b64=m[1];\nvar uuid='';\ntry{uuid=String(java.base64Decode(String(b64)));}catch(e){}\nif(!uuid||uuid.indexOf('-')<0){\n  var chars='ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/';\n  var out='',buf=0,bits=0;\n  for(var i=0;i<b64.length;i++){var c=b64.charAt(i);if(c=='=')break;var v=chars.indexOf(c);if(v<0)continue;buf=(buf<<6)|v;bits+=6;if(bits>=8){bits-=8;out+=String.fromCharCode((buf>>bits)&255);}}\n  uuid=out;\n}\nfunction H(ref){var h=new Packages.java.util.HashMap();h.put(String('User-Agent'),String('Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.6367.82 Mobile Safari/537.36'));h.put(String('Referer'),String(ref));return h;}\nvar api='https://emb.cd-vs.com/api/get-video?id='+uuid;\nvar r=java.get(String(api),H('https://emb.cd-vs.com/embed/'+uuid));\nvar j=JSON.parse(String(r.body()));\nif(!j||!j.url)throw new Error('Viet69: may chu nhung khong tra link video');\nvar blogger=String(j.url);\nif(/\\.m3u8/.test(blogger)||/\\.mp4/.test(blogger))return blogger;\nvar r2=java.get(String(blogger),H('https://emb.cd-vs.com/embed/'+uuid));\nvar page=String(r2.body());\npage=page.replace(/\\\\u0026/g,'&').replace(/\\\\u003d/g,'=').replace(/&quot;/g,'\"').replace(/\\\\\"/g,'\"');\nvar urls=page.match(/https:\\/\\/[^\\s\"'<>]+googlevideo\\.com\\/videoplayback\\?[^\\s\"'<>]+/g)||[];\nvar best='';\nfor(var k=0;k<urls.length;k++){if(/itag=22/.test(urls[k])){best=urls[k];break;}}\nif(!best&&urls.length)best=urls[0];\nif(!best)throw new Error('Viet69: khong trich duoc link MP4 tu trang Blogger');\nvar cookie='';\ntry{var hd=r2.headers();var sc=hd.get(String('Set-Cookie'));if(sc)cookie=String(sc).split(';')[0];}catch(e){}\ntry{if(!cookie){var m2=String(r2.headers()).match(/Set-Cookie:\\s*([^;\\r\\n]+)/i);if(m2)cookie=m2[1];}}catch(e){}\nvar hdr={'User-Agent':'Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.6367.82 Mobile Safari/537.36','Referer':'https://www.blogger.com/'};\nif(cookie)hdr['Cookie']=cookie;\nreturn best+','+JSON.stringify({'headers':hdr});\n})()"
+  }
+}
