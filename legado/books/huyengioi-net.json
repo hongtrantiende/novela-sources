@@ -1,0 +1,59 @@
+{
+  "bookSourceName": "Huyền Giới",
+  "bookSourceUrl": "https://huyengioi.net",
+  "bookSourceGroup": "Tiếng Việt",
+  "bookSourceType": 0,
+  "bookSourceComment": "Truyện tâm linh, phá án dân gian Việt Nam từ huyengioi.net. Chương mới khóa thành viên (đăng nhập miễn phí), mở miễn phí sau ít ngày; chương khóa chỉ hiện đoạn mở đầu kèm thông báo.",
+  "bookUrlPattern": "https://huyengioi\\.net/truyen/[a-z0-9-]+",
+  "customOrder": 999,
+  "enabled": true,
+  "enabledCookieJar": true,
+  "enabledExplore": true,
+  "enabledSearch": true,
+  "header": "{\"User-Agent\":\"Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.6367.82 Mobile Safari/537.36\"}",
+  "searchUrl": "https://huyengioi.net/truyen#{{key}}",
+  "exploreUrl": "[{\"title\": \"Tất cả truyện\", \"url\": \"https://huyengioi.net/truyen\"}, {\"title\": \"Tâm linh\", \"url\": \"https://huyengioi.net/tag/tam-linh\"}, {\"title\": \"Phá án\", \"url\": \"https://huyengioi.net/tag/pha-an\"}, {\"title\": \"Bắc Bộ\", \"url\": \"https://huyengioi.net/tag/bac-bo\"}, {\"title\": \"Bí ẩn có lời giải\", \"url\": \"https://huyengioi.net/tag/bi-an-co-loi-giai\"}, {\"title\": \"Tang ma\", \"url\": \"https://huyengioi.net/tag/tang-ma\"}, {\"title\": \"Người Bốc Mộ\", \"url\": \"https://huyengioi.net/tag/nguoi-boc-mo\"}, {\"title\": \"Tâm linh dân gian\", \"url\": \"https://huyengioi.net/tag/tam-linh-dan-gian\"}, {\"title\": \"Kinh dị dân gian\", \"url\": \"https://huyengioi.net/tag/kinh-di-dan-gian\"}, {\"title\": \"Sài Gòn\", \"url\": \"https://huyengioi.net/tag/sai-gon\"}, {\"title\": \"Gia phả\", \"url\": \"https://huyengioi.net/tag/gia-pha\"}, {\"title\": \"Thần thoại\", \"url\": \"https://huyengioi.net/tag/than-thoai\"}]",
+  "ruleSearch": {
+    "bookList": "@js:(function(){\nfunction norm(s){s=String(s||'').toLowerCase();try{s=s.normalize('NFD').replace(/[\\u0300-\\u036f]/g,'');}catch(e){}return s.replace(/đ/g,'d').replace(/[^a-z0-9 ]/g,' ').replace(/\\s+/g,' ').trim();}\nvar key='';try{key=decodeURIComponent(String(baseUrl||'').split('#')[1]||'');}catch(e){}\nvar words=norm(key).split(' ').filter(function(w){return w.length>0;});\nvar html=String(src||result||'');\nvar cards=html.match(/<a class=\"card story\"[\\s\\S]*?<\\/a>/g)||[];\nvar out=new Packages.java.util.ArrayList();\nfor(var i=0;i<cards.length;i++){\n  var c=cards[i];\n  var title=(c.match(/data-title=\"([^\"]*)\"/)||[])[1]||'';\n  var tags=(c.match(/data-tags=\"([^\"]*)\"/)||[])[1]||'';\n  var hay=norm(title+' '+tags.replace(/-/g,' '));\n  var ok=true;\n  for(var j=0;j<words.length;j++){if(hay.indexOf(words[j])<0){ok=false;break;}}\n  if(ok)out.add(String(c));\n}\nreturn out;\n})()",
+    "name": "@css:h3@text",
+    "author": "",
+    "intro": "@css:.body p@text",
+    "kind": "@css:.htags@text",
+    "lastChapter": "@css:.foot .mono:first-child@text",
+    "bookUrl": "@js:(function(){var u='';try{u=String(result.attr('href')||'');}catch(e){}if(!u||u=='null'){var m=String(result).match(/href=\"([^\"]+)\"/);u=m?m[1]:'';}if(/^https?:\\/\\//i.test(u))return u;return 'https://huyengioi.net'+(u.charAt(0)=='/'?u:'/'+u);})()",
+    "coverUrl": "@css:img.st-img@src\n@js:(function(){var u=String(result||'').trim();if(!u)return '';if(/^https?:\\/\\//i.test(u))return u;if(u.indexOf('//')==0)return 'https:'+u;return 'https://huyengioi.net'+(u.charAt(0)=='/'?u:'/'+u);})()",
+    "wordCount": "",
+    "checkKeyWord": "chén"
+  },
+  "ruleExplore": {
+    "bookList": "@css:a.card.story",
+    "name": "@css:h3@text",
+    "author": "",
+    "intro": "@css:.body p@text",
+    "kind": "@css:.htags@text",
+    "lastChapter": "@css:.foot .mono:first-child@text",
+    "bookUrl": "@js:(function(){var u='';try{u=String(result.attr('href')||'');}catch(e){}if(!u||u=='null'){var m=String(result).match(/href=\"([^\"]+)\"/);u=m?m[1]:'';}if(/^https?:\\/\\//i.test(u))return u;return 'https://huyengioi.net'+(u.charAt(0)=='/'?u:'/'+u);})()",
+    "coverUrl": "@css:img.st-img@src\n@js:(function(){var u=String(result||'').trim();if(!u)return '';if(/^https?:\\/\\//i.test(u))return u;if(u.indexOf('//')==0)return 'https:'+u;return 'https://huyengioi.net'+(u.charAt(0)=='/'?u:'/'+u);})()",
+    "wordCount": ""
+  },
+  "ruleBookInfo": {
+    "name": "@css:.sh-head h1@text",
+    "author": "",
+    "intro": "@css:#intro@text",
+    "kind": "@css:.topics@text",
+    "coverUrl": "@css:img.cv-img@src\n@js:(function(){var u=String(result||'').trim();if(!u)return '';if(/^https?:\\/\\//i.test(u))return u;if(u.indexOf('//')==0)return 'https:'+u;return 'https://huyengioi.net'+(u.charAt(0)=='/'?u:'/'+u);})()",
+    "tocUrl": "@js:String(baseUrl||'').split('#')[0]",
+    "lastChapter": "@css:.rows a.ch:last-child h3@text",
+    "wordCount": "@css:.facts div:first-child b@text"
+  },
+  "ruleToc": {
+    "chapterList": "@css:.rows a.ch",
+    "chapterName": "@js:(function(){var n='';try{n=String(result.attr('data-no')||'');}catch(e){}var t='';try{t=String(result.select('h3').text()).trim();}catch(e){}return (n?('Chương '+n+(t?': ':'')):'')+t;})()",
+    "chapterUrl": "href\n@js:(function(){var u=String(result||'').trim();if(!u)return '';if(/^https?:\\/\\//i.test(u))return u;if(u.indexOf('//')==0)return 'https:'+u;return 'https://huyengioi.net'+(u.charAt(0)=='/'?u:'/'+u);})()",
+    "nextTocUrl": "",
+    "updateTime": "@css:p@text"
+  },
+  "ruleContent": {
+    "content": "@js:(function(){\nvar html=String(src||result||'');\nvar m=html.match(/<article class=\"txt[^\"]*\"[^>]*>([\\s\\S]*?)<\\/article>/);\nvar body=m?m[1]:'';\nvar locked=/data-locked=\"1\"/.test(html);\nif(locked){\n  var g=html.match(/<div class=\"g-guest\">[\\s\\S]*?<p[^>]*>([\\s\\S]*?)<\\/p>/);\n  var note=g?g[1].replace(/<[^>]+>/g,''):'Chương thành viên, cần đăng nhập để đọc tiếp.';\n  body+='<p><b>[Chương thành viên]</b> '+note+'</p>';\n}\nreturn body;\n})()"
+  }
+}
