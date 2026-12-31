@@ -3064,7 +3064,7 @@
             "chapterUrl": "href\n@js:(function(){var u=String(result||'').trim();if(!u)return '';if(/^https?:\\/\\//i.test(u))return u;if(u.indexOf('//')==0)return 'https:'+u;var b=String(baseUrl||'');var m=b.match(/^(https?:\\/\\/[^\\/]+)/i);if(!m)return u;if(u.charAt(0)=='/')return m[1]+u;return m[1]+'/'+u;})()"
         },
         "ruleContent": {
-            "content": "@js:var h=String(result);var re=/<img[^>]*data-src=\"([^\"]+)\"[^>]*>/g;var out=[];var m;while((m=re.exec(h))!==null){var u=m[1].replace(/&amp;/g,'&');if(u.indexOf('data:')!==0)out.push('<p><img src=\"'+u+'\"></p>');}out.join('\\n');",
+            "content": "@js:var HDR=',{\"headers\":{\"Referer\":\"https://truyenqq.com.vn/\",\"User-Agent\":\"Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"}}';var h=String(result);var re=/<img[^>]*data-src=\"([^\"]+)\"[^>]*>/g;var out=[];var m;while((m=re.exec(h))!==null){var u=m[1].replace(/&amp;/g,'&');if(u.indexOf('data:')!==0)out.push('<p><img src=\"'+u+HDR+'\"></p>');}out.join('\\n');",
             "title": "@css:h1@text",
             "imageStyle": "FULL"
         }
@@ -3092,7 +3092,7 @@
             "intro": "",
             "kind": "",
             "bookUrl": "@css:a@href",
-            "coverUrl": "@css:.search_avatar img@src",
+            "coverUrl": "@css:.search_avatar img@src@js:var u=String(result||'');u?u+',{\"headers\":{\"Referer\":\"https://truyenqqko.com/\",\"User-Agent\":\"Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"}}':u;",
             "lastChapter": "@css:.search_info p:nth-of-type(3)@text",
             "checkKeyWord": "cao thu"
         },
@@ -3103,7 +3103,7 @@
             "intro": "@css:.more-info .excerpt@text",
             "kind": "",
             "bookUrl": "@css:.book_name a@href",
-            "coverUrl": "@css:.book_avatar img@src",
+            "coverUrl": "@css:.book_avatar img@src@js:var u=String(result||'');u?u+',{\"headers\":{\"Referer\":\"https://truyenqqko.com/\",\"User-Agent\":\"Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"}}':u;",
             "lastChapter": "@css:.last_chapter a@text"
         },
         "ruleBookInfo": {
@@ -3111,7 +3111,7 @@
             "author": "@css:li.author p.col-xs-9@text",
             "intro": "@css:.story-detail-info@text",
             "kind": "@css:li.status p.col-xs-9@text",
-            "coverUrl": "@css:.book_avatar img@src",
+            "coverUrl": "@css:.book_avatar img@src@js:var u=String(result||'');u?u+',{\"headers\":{\"Referer\":\"https://truyenqqko.com/\",\"User-Agent\":\"Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"}}':u;",
             "tocUrl": "@js:String(baseUrl)",
             "lastChapter": "@css:.works-chapter-item a@text"
         },
@@ -3121,7 +3121,7 @@
             "chapterUrl": "href\n@js:(function(){var u=String(result||'').trim();if(!u)return '';if(/^https?:\\/\\//i.test(u))return u;if(u.indexOf('//')==0)return 'https:'+u;var b=String(baseUrl||'');var m=b.match(/^(https?:\\/\\/[^\\/]+)/i);if(!m)return u;if(u.charAt(0)=='/')return m[1]+u;return m[1]+'/'+u;})()"
         },
         "ruleContent": {
-            "content": "@js:var h=String(result);var re=/<img[^>]*class=\"[^\"]*lazy[^\"]*\"[^>]*>/g;var out=[];var m;while((m=re.exec(h))!==null){var mm=m[0].match(/src=\"([^\"]+)\"/);if(mm&&mm[1].indexOf('data:')!==0)out.push('<p><img src=\"'+mm[1].replace(/&amp;/g,'&')+'\"></p>');}out.join('\\n');",
+            "content": "@js:var HDR=',{\"headers\":{\"Referer\":\"https://truyenqqko.com/\",\"User-Agent\":\"Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"}}';var h=String(result);var re=/<img[^>]*class=\"[^\"]*lazy[^\"]*\"[^>]*>/g;var out=[];var m;while((m=re.exec(h))!==null){var mm=m[0].match(/src=\"([^\"]+)\"/);if(mm&&mm[1].indexOf('data:')!==0)out.push('<p><img src=\"'+mm[1].replace(/&amp;/g,'&')+HDR+'\"></p>');}out.join('\\n');",
             "title": "@css:h1@text",
             "imageStyle": "FULL"
         }

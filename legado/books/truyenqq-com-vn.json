@@ -50,7 +50,7 @@
     "chapterUrl": "href\n@js:(function(){var u=String(result||'').trim();if(!u)return '';if(/^https?:\\/\\//i.test(u))return u;if(u.indexOf('//')==0)return 'https:'+u;var b=String(baseUrl||'');var m=b.match(/^(https?:\\/\\/[^\\/]+)/i);if(!m)return u;if(u.charAt(0)=='/')return m[1]+u;return m[1]+'/'+u;})()"
   },
   "ruleContent": {
-    "content": "@js:var h=String(result);var re=/<img[^>]*data-src=\"([^\"]+)\"[^>]*>/g;var out=[];var m;while((m=re.exec(h))!==null){var u=m[1].replace(/&amp;/g,'&');if(u.indexOf('data:')!==0)out.push('<p><img src=\"'+u+'\"></p>');}out.join('\\n');",
+    "content": "@js:var HDR=',{\"headers\":{\"Referer\":\"https://truyenqq.com.vn/\",\"User-Agent\":\"Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"}}';var h=String(result);var re=/<img[^>]*data-src=\"([^\"]+)\"[^>]*>/g;var out=[];var m;while((m=re.exec(h))!==null){var u=m[1].replace(/&amp;/g,'&');if(u.indexOf('data:')!==0)out.push('<p><img src=\"'+u+HDR+'\"></p>');}out.join('\\n');",
     "title": "@css:h1@text",
     "imageStyle": "FULL"
   }
