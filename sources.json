@@ -3013,6 +3013,120 @@
         "weight": 0
     },
     {
+        "bookSourceName": "TruyenQQ",
+        "bookSourceUrl": "https://truyenqq.com.vn",
+        "bookSourceGroup": "Truyện Tranh",
+        "bookSourceType": 2,
+        "bookSourceComment": "Nguồn truyện tranh tiếng Việt từ truyenqq.com.vn. Site có thể chặn theo IP ngoài Việt Nam/Cloudflare; đọc trên điện thoại mạng Việt Nam.",
+        "customOrder": 999,
+        "enabled": true,
+        "enabledCookieJar": true,
+        "enabledExplore": true,
+        "enabledSearch": true,
+        "header": "{\"User-Agent\": \"Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"}",
+        "concurrentRate": "1/1000",
+        "bookUrlPattern": "https://truyenqq\\.com\\.vn/(?!tim-kiem|the-loai|dang-nhap)[^/?#]+",
+        "searchUrl": "https://truyenqq.com.vn/tim-kiem?s={{key}}&page={{page}}",
+        "exploreUrl": "[{\"title\": \"Mới cập nhật\", \"url\": \"https://truyenqq.com.vn/?page={{page}}\"}, {\"title\": \"Action\", \"url\": \"https://truyenqq.com.vn/the-loai/action?page={{page}}\"}, {\"title\": \"Adventure\", \"url\": \"https://truyenqq.com.vn/the-loai/adventure?page={{page}}\"}, {\"title\": \"Anime\", \"url\": \"https://truyenqq.com.vn/the-loai/anime?page={{page}}\"}, {\"title\": \"Chuyển Sinh\", \"url\": \"https://truyenqq.com.vn/the-loai/chuyen-sinh?page={{page}}\"}, {\"title\": \"Comedy\", \"url\": \"https://truyenqq.com.vn/the-loai/comedy?page={{page}}\"}, {\"title\": \"Cổ Đại\", \"url\": \"https://truyenqq.com.vn/the-loai/co-dai?page={{page}}\"}, {\"title\": \"Drama\", \"url\": \"https://truyenqq.com.vn/the-loai/drama?page={{page}}\"}, {\"title\": \"Fantasy\", \"url\": \"https://truyenqq.com.vn/the-loai/fantasy?page={{page}}\"}, {\"title\": \"Harem\", \"url\": \"https://truyenqq.com.vn/the-loai/harem?page={{page}}\"}, {\"title\": \"Historical\", \"url\": \"https://truyenqq.com.vn/the-loai/historical?page={{page}}\"}, {\"title\": \"Horror\", \"url\": \"https://truyenqq.com.vn/the-loai/horror?page={{page}}\"}, {\"title\": \"Huyền Huyễn\", \"url\": \"https://truyenqq.com.vn/the-loai/huyen-huyen?page={{page}}\"}, {\"title\": \"Isekai\", \"url\": \"https://truyenqq.com.vn/the-loai/isekai?page={{page}}\"}, {\"title\": \"Manga\", \"url\": \"https://truyenqq.com.vn/the-loai/manga?page={{page}}\"}, {\"title\": \"Manhua\", \"url\": \"https://truyenqq.com.vn/the-loai/manhua?page={{page}}\"}, {\"title\": \"Manhwa\", \"url\": \"https://truyenqq.com.vn/the-loai/manhwa?page={{page}}\"}, {\"title\": \"Martial Arts\", \"url\": \"https://truyenqq.com.vn/the-loai/martial-arts?page={{page}}\"}, {\"title\": \"Mystery\", \"url\": \"https://truyenqq.com.vn/the-loai/mystery?page={{page}}\"}, {\"title\": \"Ngôn Tình\", \"url\": \"https://truyenqq.com.vn/the-loai/ngon-tinh?page={{page}}\"}, {\"title\": \"Psychological\", \"url\": \"https://truyenqq.com.vn/the-loai/psychological?page={{page}}\"}, {\"title\": \"Romance\", \"url\": \"https://truyenqq.com.vn/the-loai/romance?page={{page}}\"}, {\"title\": \"School Life\", \"url\": \"https://truyenqq.com.vn/the-loai/school-life?page={{page}}\"}, {\"title\": \"Sci-fi\", \"url\": \"https://truyenqq.com.vn/the-loai/sci-fi?page={{page}}\"}, {\"title\": \"Seinen\", \"url\": \"https://truyenqq.com.vn/the-loai/seinen?page={{page}}\"}, {\"title\": \"Shoujo\", \"url\": \"https://truyenqq.com.vn/the-loai/shoujo?page={{page}}\"}, {\"title\": \"Shounen\", \"url\": \"https://truyenqq.com.vn/the-loai/shounen?page={{page}}\"}, {\"title\": \"Slice of Life\", \"url\": \"https://truyenqq.com.vn/the-loai/slice-of-life?page={{page}}\"}, {\"title\": \"Sports\", \"url\": \"https://truyenqq.com.vn/the-loai/sports?page={{page}}\"}, {\"title\": \"Supernatural\", \"url\": \"https://truyenqq.com.vn/the-loai/supernatural?page={{page}}\"}, {\"title\": \"Tragedy\", \"url\": \"https://truyenqq.com.vn/the-loai/tragedy?page={{page}}\"}, {\"title\": \"Trinh Thám\", \"url\": \"https://truyenqq.com.vn/the-loai/trinh-tham?page={{page}}\"}, {\"title\": \"Trọng Sinh\", \"url\": \"https://truyenqq.com.vn/the-loai/trong-sinh?page={{page}}\"}, {\"title\": \"Truyện Màu\", \"url\": \"https://truyenqq.com.vn/the-loai/truyen-mau?page={{page}}\"}, {\"title\": \"Webtoon\", \"url\": \"https://truyenqq.com.vn/the-loai/webtoon?page={{page}}\"}, {\"title\": \"Xuyên Không\", \"url\": \"https://truyenqq.com.vn/the-loai/xuyen-khong?page={{page}}\"}, {\"title\": \"Đam Mỹ\", \"url\": \"https://truyenqq.com.vn/the-loai/dam-my?page={{page}}\"}]",
+        "ruleSearch": {
+            "bookList": "@css:.item",
+            "name": "@css:h3.name a@text||@css:.caption h3@text||@css:.info h3 a@text",
+            "author": "",
+            "intro": "",
+            "kind": "",
+            "bookUrl": "@css:h3.name a@href||@css:.info h3 a@href||@css:a@href",
+            "coverUrl": "@css:.cover img@src||@css:img@src",
+            "lastChapter": "@css:.latest .chap a.chapter-name@text||@css:.caption p@text",
+            "checkKeyWord": "gui toi"
+        },
+        "ruleExplore": {
+            "bookList": "@css:.item",
+            "name": "@css:h3.name a@text||@css:.caption h3@text||@css:.info h3 a@text",
+            "author": "",
+            "intro": "",
+            "kind": "",
+            "bookUrl": "@css:h3.name a@href||@css:.info h3 a@href||@css:a@href",
+            "coverUrl": "@css:.cover img@src||@css:img@src",
+            "lastChapter": "@css:.latest .chap a.chapter-name@text||@css:.caption p@text"
+        },
+        "ruleBookInfo": {
+            "name": "@css:.book-info h1@text",
+            "author": "@css:.book-meta .line:nth-of-type(1) .result@text",
+            "intro": "@css:meta[property=\"og:description\"]@content",
+            "kind": "@css:.book-meta .line:nth-of-type(2) .result@text",
+            "coverUrl": "@css:.poster img@src",
+            "tocUrl": "@js:String(baseUrl)",
+            "lastChapter": "@css:.chapter-list .item a.chapter-name@text"
+        },
+        "ruleToc": {
+            "chapterList": "<js>\nvar s=String(result);var i=s.indexOf('chapter-list');var seg=i<0?s:s.slice(i);var re=/<a[^>]*href=\"([^\"]+\\/chapter-[^\"]+)\"[^>]*>([^<]*)</g;var out=[],seen={},m;while((m=re.exec(seg))!==null){if(seen[m[1]])continue;seen[m[1]]=1;out.push('<a href=\"'+m[1]+'\">'+m[2].replace(/^\\s+|\\s+$/g,'')+'</a>');}out.reverse().join('');\n</js>\ntag.a",
+            "chapterName": "text",
+            "chapterUrl": "href\n@js:(function(){var u=String(result||'').trim();if(!u)return '';if(/^https?:\\/\\//i.test(u))return u;if(u.indexOf('//')==0)return 'https:'+u;var b=String(baseUrl||'');var m=b.match(/^(https?:\\/\\/[^\\/]+)/i);if(!m)return u;if(u.charAt(0)=='/')return m[1]+u;return m[1]+'/'+u;})()"
+        },
+        "ruleContent": {
+            "content": "@js:var h=String(result);var re=/<img[^>]*data-src=\"([^\"]+)\"[^>]*>/g;var out=[];var m;while((m=re.exec(h))!==null){var u=m[1].replace(/&amp;/g,'&');if(u.indexOf('data:')!==0)out.push('<p><img src=\"'+u+'\"></p>');}out.join('\\n');",
+            "title": "@css:h1@text",
+            "imageStyle": "FULL"
+        }
+    },
+    {
+        "bookSourceName": "TruyenQQKO",
+        "bookSourceUrl": "https://truyenqqko.com",
+        "bookSourceGroup": "Truyện Tranh",
+        "bookSourceType": 2,
+        "bookSourceComment": "Nguồn truyện tranh tiếng Việt từ truyenqqko.com.",
+        "customOrder": 999,
+        "enabled": true,
+        "enabledCookieJar": true,
+        "enabledExplore": true,
+        "enabledSearch": true,
+        "header": "{\"User-Agent\": \"Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"}",
+        "concurrentRate": "1/1000",
+        "bookUrlPattern": "https://truyenqqko\\.com/truyen-tranh/[^/]+",
+        "searchUrl": "https://truyenqqko.com/frontend/search/search,{\"method\":\"POST\",\"body\":\"search={{key}}&type=0\",\"headers\":{\"Content-Type\":\"application/x-www-form-urlencoded\"}}",
+        "exploreUrl": "[{\"title\": \"Mới cập nhật\", \"url\": \"https://truyenqqko.com/truyen-moi-cap-nhat/trang-{{page}}\"}, {\"title\": \"Top ngày\", \"url\": \"https://truyenqqko.com/top-ngay/trang-{{page}}\"}, {\"title\": \"Top tuần\", \"url\": \"https://truyenqqko.com/top-tuan/trang-{{page}}\"}, {\"title\": \"Top tháng\", \"url\": \"https://truyenqqko.com/top-thang/trang-{{page}}\"}, {\"title\": \"Action\", \"url\": \"https://truyenqqko.com/the-loai/action-26/trang-{{page}}\"}, {\"title\": \"Adventure\", \"url\": \"https://truyenqqko.com/the-loai/adventure-27/trang-{{page}}\"}, {\"title\": \"Anime\", \"url\": \"https://truyenqqko.com/the-loai/anime-62/trang-{{page}}\"}, {\"title\": \"Chuyển Sinh\", \"url\": \"https://truyenqqko.com/the-loai/chuyen-sinh-91/trang-{{page}}\"}, {\"title\": \"Comedy\", \"url\": \"https://truyenqqko.com/the-loai/comedy-28/trang-{{page}}\"}, {\"title\": \"Cổ Đại\", \"url\": \"https://truyenqqko.com/the-loai/co-dai-90/trang-{{page}}\"}, {\"title\": \"Drama\", \"url\": \"https://truyenqqko.com/the-loai/drama-29/trang-{{page}}\"}, {\"title\": \"Fantasy\", \"url\": \"https://truyenqqko.com/the-loai/fantasy-30/trang-{{page}}\"}, {\"title\": \"Harem\", \"url\": \"https://truyenqqko.com/the-loai/harem-47/trang-{{page}}\"}, {\"title\": \"Historical\", \"url\": \"https://truyenqqko.com/the-loai/historical-51/trang-{{page}}\"}, {\"title\": \"Horror\", \"url\": \"https://truyenqqko.com/the-loai/horror-44/trang-{{page}}\"}, {\"title\": \"Huyền Huyễn\", \"url\": \"https://truyenqqko.com/the-loai/huyen-huyen-468/trang-{{page}}\"}, {\"title\": \"Isekai\", \"url\": \"https://truyenqqko.com/the-loai/isekai-85/trang-{{page}}\"}, {\"title\": \"Manga\", \"url\": \"https://truyenqqko.com/the-loai/manga-469/trang-{{page}}\"}, {\"title\": \"Manhua\", \"url\": \"https://truyenqqko.com/the-loai/manhua-35/trang-{{page}}\"}, {\"title\": \"Manhwa\", \"url\": \"https://truyenqqko.com/the-loai/manhwa-49/trang-{{page}}\"}, {\"title\": \"Martial Arts\", \"url\": \"https://truyenqqko.com/the-loai/martial-arts-41/trang-{{page}}\"}, {\"title\": \"Mystery\", \"url\": \"https://truyenqqko.com/the-loai/mystery-39/trang-{{page}}\"}, {\"title\": \"Ngôn Tình\", \"url\": \"https://truyenqqko.com/the-loai/ngon-tinh-87/trang-{{page}}\"}, {\"title\": \"Psychological\", \"url\": \"https://truyenqqko.com/the-loai/psychological-40/trang-{{page}}\"}, {\"title\": \"Romance\", \"url\": \"https://truyenqqko.com/the-loai/romance-36/trang-{{page}}\"}, {\"title\": \"School Life\", \"url\": \"https://truyenqqko.com/the-loai/school-life-37/trang-{{page}}\"}, {\"title\": \"Sci-fi\", \"url\": \"https://truyenqqko.com/the-loai/sci-fi-43/trang-{{page}}\"}, {\"title\": \"Seinen\", \"url\": \"https://truyenqqko.com/the-loai/seinen-42/trang-{{page}}\"}, {\"title\": \"Shoujo\", \"url\": \"https://truyenqqko.com/the-loai/shoujo-38/trang-{{page}}\"}, {\"title\": \"Shounen\", \"url\": \"https://truyenqqko.com/the-loai/shounen-31/trang-{{page}}\"}, {\"title\": \"Slice of life\", \"url\": \"https://truyenqqko.com/the-loai/slice-of-life-46/trang-{{page}}\"}, {\"title\": \"Sports\", \"url\": \"https://truyenqqko.com/the-loai/sports-57/trang-{{page}}\"}, {\"title\": \"Supernatural\", \"url\": \"https://truyenqqko.com/the-loai/supernatural-32/trang-{{page}}\"}, {\"title\": \"Tragedy\", \"url\": \"https://truyenqqko.com/the-loai/tragedy-52/trang-{{page}}\"}, {\"title\": \"Trọng Sinh\", \"url\": \"https://truyenqqko.com/the-loai/trong-sinh-82/trang-{{page}}\"}, {\"title\": \"Truyện Màu\", \"url\": \"https://truyenqqko.com/the-loai/truyen-mau-92/trang-{{page}}\"}, {\"title\": \"Webtoon\", \"url\": \"https://truyenqqko.com/the-loai/webtoon-55/trang-{{page}}\"}, {\"title\": \"Xuyên Không\", \"url\": \"https://truyenqqko.com/the-loai/xuyen-khong-88/trang-{{page}}\"}]",
+        "ruleSearch": {
+            "bookList": "@css:li",
+            "name": "@css:.search_info p.name@text",
+            "author": "",
+            "intro": "",
+            "kind": "",
+            "bookUrl": "@css:a@href",
+            "coverUrl": "@css:.search_avatar img@src",
+            "lastChapter": "@css:.search_info p:nth-of-type(3)@text",
+            "checkKeyWord": "cao thu"
+        },
+        "ruleExplore": {
+            "bookList": "@css:ul.list_grid > li",
+            "name": "@css:.book_name a@text",
+            "author": "",
+            "intro": "@css:.more-info .excerpt@text",
+            "kind": "",
+            "bookUrl": "@css:.book_name a@href",
+            "coverUrl": "@css:.book_avatar img@src",
+            "lastChapter": "@css:.last_chapter a@text"
+        },
+        "ruleBookInfo": {
+            "name": "@css:.book_other h1@text",
+            "author": "@css:li.author p.col-xs-9@text",
+            "intro": "@css:.story-detail-info@text",
+            "kind": "@css:li.status p.col-xs-9@text",
+            "coverUrl": "@css:.book_avatar img@src",
+            "tocUrl": "@js:String(baseUrl)",
+            "lastChapter": "@css:.works-chapter-item a@text"
+        },
+        "ruleToc": {
+            "chapterList": "<js>\nvar s=String(result);var i=s.indexOf('works-chapter-list');var seg=i<0?s:s.slice(i);var re=/<a[^>]*href=\"([^\"]+-chap-[^\"]+)\"[^>]*>([^<]*)</g;var out=[],seen={},m;while((m=re.exec(seg))!==null){if(seen[m[1]])continue;seen[m[1]]=1;out.push('<a href=\"'+m[1]+'\">'+m[2].replace(/^\\s+|\\s+$/g,'')+'</a>');}out.reverse().join('');\n</js>\ntag.a",
+            "chapterName": "text",
+            "chapterUrl": "href\n@js:(function(){var u=String(result||'').trim();if(!u)return '';if(/^https?:\\/\\//i.test(u))return u;if(u.indexOf('//')==0)return 'https:'+u;var b=String(baseUrl||'');var m=b.match(/^(https?:\\/\\/[^\\/]+)/i);if(!m)return u;if(u.charAt(0)=='/')return m[1]+u;return m[1]+'/'+u;})()"
+        },
+        "ruleContent": {
+            "content": "@js:var h=String(result);var re=/<img[^>]*class=\"[^\"]*lazy[^\"]*\"[^>]*>/g;var out=[];var m;while((m=re.exec(h))!==null){var mm=m[0].match(/src=\"([^\"]+)\"/);if(mm&&mm[1].indexOf('data:')!==0)out.push('<p><img src=\"'+mm[1].replace(/&amp;/g,'&')+'\"></p>');}out.join('\\n');",
+            "title": "@css:h1@text",
+            "imageStyle": "FULL"
+        }
+    },
+    {
         "bookSourceComment": "Nguồn video tiếng Việt từ Tu Tiên Hội.",
         "bookSourceGroup": "Video",
         "bookSourceName": "Tu Tiên Hội",
