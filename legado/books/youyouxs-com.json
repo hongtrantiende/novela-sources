@@ -45,13 +45,13 @@
     "lastChapter": "@css:#info p.hidden-xs a@text"
   },
   "ruleToc": {
-    "chapterList": "@css:a[href*=\"/zj_\"]",
+    "chapterList": "@js:(function(){\nvar html=String(result||'');\nfunction isChallenge(h){return /Just a moment|cf-chl|challenge-platform|Attention Required|验证码|captcha/i.test(h) && h.indexOf('/zj_')<0;}\nif(isChallenge(html)){\n  try{\n    var r=java.startBrowserAwait(String(baseUrl),'youyouxs · xác nhận captcha');\n    var b=r?String(r.body()||''):'';\n    if(b && !isChallenge(b)) html=b;\n  }catch(e){}\n}\nvar doc=org.jsoup.Jsoup.parse(html,'https://youyouxs.com');\nvar els=doc.select('a[href*=\"/zj_\"]');\nvar list=new Packages.java.util.ArrayList();\nfor(var i=0;i<els.size();i++){list.add(els.get(i).outerHtml());}\nreturn list;\n})()",
     "chapterName": "text",
     "chapterUrl": "href@js:var u=String(result||'').trim();u.indexOf('http')==0?u:'https://youyouxs.com'+u;",
     "nextTocUrl": "@js:var b=String(baseUrl);var m=b.match(/zjml_(\\d+)/);if(!m)'';else{var n=parseInt(m[1])+1;b.replace(/zjml_\\d+/,'zjml_'+n);}"
   },
   "ruleContent": {
-    "content": "@css:#booktxt@html",
+    "content": "@js:(function(){\nvar html=String(result||'');\nfunction isChallenge(h){return /Just a moment|cf-chl|challenge-platform|Attention Required|验证码|captcha/i.test(h) && h.indexOf('booktxt')<0;}\nif(isChallenge(html)){\n  try{\n    var r=java.startBrowserAwait(String(baseUrl),'youyouxs · xác nhận captcha');\n    var b=r?String(r.body()||''):'';\n    if(b && !isChallenge(b)) html=b;\n  }catch(e){}\n}\nvar doc=org.jsoup.Jsoup.parse(html,'https://youyouxs.com');\nvar el=doc.select('#booktxt').first();\nreturn el?el.html():'';\n})()",
     "title": "@css:h1@text",
     "nextContentUrl": "@js:var h=String(result);var m=h.match(/href=\"([^\"]*\\?page=\\d+)\"[^>]*>\\s*下一页/);m?'https://youyouxs.com'+m[1].replace(/&amp;/g,'&'):'';"
   },
