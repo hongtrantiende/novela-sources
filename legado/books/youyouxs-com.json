@@ -1,0 +1,59 @@
+{
+  "bookSourceName": "youyouxs 友友小说",
+  "bookSourceUrl": "https://youyouxs.com",
+  "bookSourceGroup": "Tiếng Trung",
+  "bookSourceType": 0,
+  "bookSourceComment": "Nguồn truyện chữ tiếng Trung từ youyouxs.com (友友小说). Khi Khám phá/Tìm kiếm gặp captcha Cloudflare, nguồn tự mở WebView để xác nhận rồi lấy dữ liệu tiếp; cookie được lưu lại.",
+  "customOrder": 999,
+  "enabled": true,
+  "enabledCookieJar": true,
+  "enabledExplore": true,
+  "enabledSearch": true,
+  "header": "{\"User-Agent\": \"Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\", \"Referer\": \"https://youyouxs.com/\"}",
+  "concurrentRate": "1/1000",
+  "bookUrlPattern": "https://youyouxs\\.com/xs_\\d+",
+  "searchUrl": "https://youyouxs.com/z/?keyword={{key}}",
+  "exploreUrl": "[{\"title\": \"排行榜\", \"url\": \"https://youyouxs.com/t/month\"}, {\"title\": \"社会\", \"url\": \"https://youyouxs.com/c/2\"}, {\"title\": \"豪门\", \"url\": \"https://youyouxs.com/c/3\"}, {\"title\": \"现代\", \"url\": \"https://youyouxs.com/c/4\"}, {\"title\": \"古代\", \"url\": \"https://youyouxs.com/c/5\"}, {\"title\": \"穿越\", \"url\": \"https://youyouxs.com/c/6\"}, {\"title\": \"玄幻\", \"url\": \"https://youyouxs.com/c/7\"}, {\"title\": \"悬疑\", \"url\": \"https://youyouxs.com/c/8\"}, {\"title\": \"武侠\", \"url\": \"https://youyouxs.com/c/9\"}, {\"title\": \"女生\", \"url\": \"https://youyouxs.com/c/17\"}]",
+  "ruleSearch": {
+    "bookList": "@js:(function(){\nvar html=String(result||'');\nfunction isChallenge(h){return /Just a moment|cf-chl|challenge-platform|Attention Required|验证码|captcha/i.test(h) && h.indexOf('/xs_')<0;}\nif(isChallenge(html)){\n  try{\n    var r=java.startBrowserAwait(String(baseUrl),'youyouxs · xác nhận captcha');\n    var b=r?String(r.body()||''):'';\n    if(b && !isChallenge(b)) html=b;\n  }catch(e){}\n}\nvar doc=org.jsoup.Jsoup.parse(html,'https://youyouxs.com');\nvar els=doc.select('.item, li:has(.s2 a[href^=\"/xs_\"])');\nvar list=new Packages.java.util.ArrayList();\nfor(var i=0;i<els.size();i++){list.add(els.get(i).outerHtml());}\nreturn list;\n})()",
+    "name": "@css:dt a@text||.s2 a@text",
+    "author": "@css:.btm@text||.s5@text||.s4@text",
+    "intro": "@css:dd@text",
+    "kind": "@css:.s1@text",
+    "bookUrl": "@css:dt a@href||.s2 a@href",
+    "coverUrl": "@css:.image img@data-original@js:var u=String(result||'').trim();if(u&&u.indexOf('http')!==0)u='https://youyouxs.com'+(u.charAt(0)=='/'?'':'/')+u;u?u+',{\"headers\":{\"Referer\":\"https://youyouxs.com/\",\"User-Agent\":\"Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"}}':u;",
+    "lastChapter": "",
+    "checkKeyWord": "斗罗"
+  },
+  "ruleExplore": {
+    "bookList": "@js:(function(){\nvar html=String(result||'');\nfunction isChallenge(h){return /Just a moment|cf-chl|challenge-platform|Attention Required|验证码|captcha/i.test(h) && h.indexOf('/xs_')<0;}\nif(isChallenge(html)){\n  try{\n    var r=java.startBrowserAwait(String(baseUrl),'youyouxs · xác nhận captcha');\n    var b=r?String(r.body()||''):'';\n    if(b && !isChallenge(b)) html=b;\n  }catch(e){}\n}\nvar doc=org.jsoup.Jsoup.parse(html,'https://youyouxs.com');\nvar els=doc.select('.item, li:has(.s2 a[href^=\"/xs_\"])');\nvar list=new Packages.java.util.ArrayList();\nfor(var i=0;i<els.size();i++){list.add(els.get(i).outerHtml());}\nreturn list;\n})()",
+    "name": "@css:dt a@text||.s2 a@text",
+    "author": "@css:.btm@text||.s5@text||.s4@text",
+    "intro": "@css:dd@text",
+    "kind": "@css:.s1@text",
+    "bookUrl": "@css:dt a@href||.s2 a@href",
+    "coverUrl": "@css:.image img@data-original@js:var u=String(result||'').trim();if(u&&u.indexOf('http')!==0)u='https://youyouxs.com'+(u.charAt(0)=='/'?'':'/')+u;u?u+',{\"headers\":{\"Referer\":\"https://youyouxs.com/\",\"User-Agent\":\"Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"}}':u;",
+    "lastChapter": ""
+  },
+  "ruleBookInfo": {
+    "name": "@css:#info h1@text",
+    "author": "@css:#info p a@text",
+    "intro": "@css:#intro@text",
+    "kind": "@css:.con_top a:nth-of-type(2)@text",
+    "coverUrl": "@css:#fmimg img@src@js:var u=String(result||'').trim();if(u&&u.indexOf('http')!==0)u='https://youyouxs.com'+(u.charAt(0)=='/'?'':'/')+u;u?u+',{\"headers\":{\"Referer\":\"https://youyouxs.com/\",\"User-Agent\":\"Mozilla/5.0 (Linux; Android 16) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Mobile Safari/537.36\"}}':u;",
+    "tocUrl": "@js:String(baseUrl).replace(/\\/$/,'')+'/zjml_1'",
+    "lastChapter": "@css:#info p.hidden-xs a@text"
+  },
+  "ruleToc": {
+    "chapterList": "@css:a[href*=\"/zj_\"]",
+    "chapterName": "text",
+    "chapterUrl": "href@js:var u=String(result||'').trim();u.indexOf('http')==0?u:'https://youyouxs.com'+u;",
+    "nextTocUrl": "@js:var b=String(baseUrl);var m=b.match(/zjml_(\\d+)/);if(!m)'';else{var n=parseInt(m[1])+1;b.replace(/zjml_\\d+/,'zjml_'+n);}"
+  },
+  "ruleContent": {
+    "content": "@css:#booktxt@html",
+    "title": "@css:h1@text",
+    "nextContentUrl": "@js:var h=String(result);var m=h.match(/href=\"([^\"]*\\?page=\\d+)\"[^>]*>\\s*下一页/);m?'https://youyouxs.com'+m[1].replace(/&amp;/g,'&'):'';"
+  },
+  "loginUrl": "https://youyouxs.com/"
+}
